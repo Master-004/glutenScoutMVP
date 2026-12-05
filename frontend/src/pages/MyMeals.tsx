@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { RestaurantRow } from "../components/RestaurantRow";
-import { Confirm, MealRow, Stars } from "../components/ui";
+import { Confirm, MealRow, ReviewPhoto, Stars } from "../components/ui";
 import { getMeal, getRestaurant, search, shortDate, type Review } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
@@ -11,7 +11,7 @@ type Pending = { kind: "meal" | "place" | "review"; id: number; name: string };
 const CONFIRM = {
   meal: { title: "Remove saved meal?", confirmLabel: "Yes, remove", message: (n: string) => `${n} will come off your saved meals.` },
   place: { title: "Remove saved place?", confirmLabel: "Yes, remove", message: (n: string) => `${n} will come off your saved places.` },
-  review: { title: "Delete your review?", confirmLabel: "Yes, delete", message: (n: string) => `Your review of ${n} will be deleted. This can't be undone.` },
+  review: { title: "Delete your review?", confirmLabel: "Yes, delete", message: (n: string) => `Your review of ${n} and its photo will be deleted. This can't be undone.` },
 };
 
 // Everything that's yours in one tab: meals and places you saved, and the
@@ -134,6 +134,7 @@ function MyReview({ review, onDelete }: { review: Review; onDelete(mealName: str
         <time dateTime={review.createdAt}>{shortDate(review.createdAt, true)}</time>
       </p>
       <p className="review-body">{review.body}</p>
+      <ReviewPhoto review={review} />
       <button type="button" className="link-button remove-button" onClick={() => onDelete(name)}>
         Delete review<span className="visually-hidden"> of {name}</span>
       </button>

@@ -4,6 +4,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { reviewerKey, sampleReviews, type Review, type ReviewInput } from "./data";
 import { clarityEnabled, startClarity, stopClarity } from "./clarity";
+import { clearPhotos, deletePhoto, savePhoto } from "./photos";
 
 export type Theme = "auto" | "light" | "dark";
 
@@ -93,16 +94,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     toggleSaved: (id) => update((s) => ({ savedRestaurants: toggled(s.savedRestaurants, id) })),
     toggleSavedMeal: (id) => update((s) => ({ savedMeals: toggled(s.savedMeals, id) })),
     toggleUpvote: (id) => update((s) => ({ upvotedMeals: toggled(s.upvotedMeals, id) })),
-    addReview: (mealId, input) => update((s) => ({
-      myReviews: [...s.myReviews, {
-        id: Date.now(), mealId, author: input.author.trim() || "Anonymous", body: input.body.trim(),
-        reviewerType: input.reviewerType,
-        rating: input.reviewerType === "restaurant" ? 0 : input.rating,
-        createdAt: new Date().toISOString(),
-      }],
-    })),
+    addReview: (mealId, input) => {
+      const id = Date.now();
+      if (input.photo) savePhoto(id, input.photo);
+      update((s) => ({
+        myReviews: [...s.myReviews, {
+          id, mealId, author: input.author.trim() || "Anonymous", body: input.body.trim(),
+          reviewerType: input.reviewerType,
+          rating: input.reviewerType === "restaurant" ? 0 : input.rating,
+          createdAt: new Date().toISOString(),
+          ...(input.photo ? { hasPhoto: true } : {}),
+        }],
+      }));
+    },
     // Only this visitor's own reviews can be deleted; sample reviews aren't in this list.
-    deleteReview: (id) => update((s) => ({ myReviews: s.myReviews.filter((r) => r.id !== id) })),
+    deleteReview: (id) => {
+      deletePhoto(id);
+      update((s) => ({ myReviews: s.myReviews.filter((r) => r.id !== id) }));
+    },
     setTheme: (theme) => update(() => ({ theme })),
     finishStart: (reviewerType) => update(() => ({ started: true, reviewerType })),
     setReviewerType: (reviewerType) => update(() => ({ reviewerType })),
@@ -115,7 +124,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         window.setTimeout(() => window.location.reload(), 50);
       }
     },
-    reset: () => update((s) => ({ ...s, savedRestaurants: [], savedMeals: [], upvotedMeals: [], myReviews: [] })),
+    reset: () => {
+      clearPhotos();
+      update((s) => ({ ...s, savedRestaurants: [], savedMeals: [], upvotedMeals: [], myReviews: [] }));
+    },
     // Newest first, with this visitor's own reviews included.
     reviewsFor: (mealId) => [...sampleReviews, ...state.myReviews]
       .filter((r) => r.mealId === mealId)

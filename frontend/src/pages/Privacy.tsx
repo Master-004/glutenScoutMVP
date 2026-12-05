@@ -14,7 +14,7 @@ export function Privacy() {
       <h1 className="page-title">Privacy</h1>
       <p>GlutenScout is a prototype for people 18 and older. It uses sample data about fictional restaurants.</p>
       <h2 className="section-header">What stays on your device</h2>
-      <p>Your city, saved places, reviews and the option you chose about your diet stay in this browser. They aren't sent to GlutenScout.</p>
+      <p>Your city, saved meals and places, reviews, review photos and the option you chose about your diet stay in this browser. They aren't sent to GlutenScout, and nobody else can see them. Photos are made smaller before they're saved, which also removes hidden details like where they were taken.</p>
       {monitoringEnabled && (
         <>
           <h2 className="section-header">Error reports</h2>

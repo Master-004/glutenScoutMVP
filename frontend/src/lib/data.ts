@@ -18,6 +18,7 @@ export interface Meal {
 export interface Review {
   id: number; mealId: number; author: string; body: string;
   reviewerType: string; rating: number; createdAt: string;
+  hasPhoto?: boolean; // the photo itself is on this device, under the review's id
 }
 export interface SafetyProfile {
   restaurantId: number; verifiedOn: string; answersUpdatedOn: string | null; conflictNote: string;
@@ -221,7 +222,7 @@ export function summarize(reviews: Review[]): RatingSummary {
   return { average: rated.length ? total / rated.length : 0, ratingCount: rated.length, reviewCount: reviews.length };
 }
 
-export interface ReviewInput { author: string; reviewerType: string; rating: number; body: string }
+export interface ReviewInput { author: string; reviewerType: string; rating: number; body: string; photo?: Blob }
 export type ReviewErrors = Partial<Record<"reviewerType" | "rating" | "body", string>>;
 
 export function validateReview(input: ReviewInput): ReviewErrors {

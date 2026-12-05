@@ -1,13 +1,61 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
 import { BadgeChip, GFBadge, Img, Rating, ReviewItem, Sheet } from "../components/ui";
-import { badgeEarnedAt, getMeal, getRestaurant, REVIEWER_TYPES, reviewerLabel, summarize, validateReview, type ReviewErrors } from "../lib/data";
+import { badgeEarnedAt, getMeal, getRestaurant, type Meal as MealType, REVIEWER_TYPES, reviewerLabel, summarize, validateReview, type ReviewErrors } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
+import { resizePhoto, usePhotoUrl } from "../lib/photos";
 import { useStore } from "../lib/store";
 import { NotFound } from "./NotFound";
 import { BackLink } from "./Restaurant";
 
-function ReviewForm({ onSubmit }: { onSubmit(author: string, reviewerType: string, rating: number, body: string): void }) {
+// A photo picked for a review: shrunk on the phone, shown before posting.
+function PhotoField({ onChange }: { onChange(photo: Blob | undefined): void }) {
+  const [error, setError] = useState("");
+  const [preview, setPreview] = useState<string>();
+  // Release the preview's temporary address when the form closes.
+  const latest = useRef<string | undefined>(undefined);
+  useEffect(() => () => { if (latest.current) URL.revokeObjectURL(latest.current); }, []);
+
+  function show(photo: Blob | undefined) {
+    if (latest.current) URL.revokeObjectURL(latest.current);
+    latest.current = photo ? URL.createObjectURL(photo) : undefined;
+    setPreview(latest.current);
+    onChange(photo);
+  }
+
+  async function pick(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = ""; // so picking the same file again still works
+    if (!file) return;
+    try {
+      show(await resizePhoto(file));
+      setError("");
+    } catch {
+      setError("That file couldn't be used. Try a JPG or PNG photo.");
+    }
+  }
+
+  return (
+    <div className="field">
+      <span className="field-label">Photo <span className="optional">(optional)</span></span>
+      {preview ? (
+        <div className="photo-preview">
+          <img src={preview} alt="The photo you picked" />
+          <button type="button" className="link-button" onClick={() => show(undefined)}>Remove photo</button>
+        </div>
+      ) : (
+        <label className="button-secondary photo-pick">
+          Add a photo of the meal
+          <input type="file" accept="image/*" className="visually-hidden" onChange={pick} />
+        </label>
+      )}
+      <p className="hint">Only you can see it. It stays on this phone.</p>
+      {error && <p className="field-error" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+function ReviewForm({ onSubmit }: { onSubmit(author: string, reviewerType: string, rating: number, body: string, photo?: Blob): void }) {
   const [author, setAuthor] = useState("");
   // Filled in from the start screen, so people aren't asked every time.
   const saved = useStore().reviewerType;
@@ -15,13 +63,14 @@ function ReviewForm({ onSubmit }: { onSubmit(author: string, reviewerType: strin
   const [choosing, setChoosing] = useState(!saved);
   const [rating, setRating] = useState(0);
   const [body, setBody] = useState("");
+  const [photo, setPhoto] = useState<Blob>();
   const [errors, setErrors] = useState<ReviewErrors>({});
 
   function submit(e: FormEvent) {
     e.preventDefault();
     const found = validateReview({ author, reviewerType, rating, body });
     setErrors(found);
-    if (Object.keys(found).length === 0) onSubmit(author, reviewerType, rating, body);
+    if (Object.keys(found).length === 0) onSubmit(author, reviewerType, rating, body, photo);
   }
 
   return (
@@ -69,8 +118,26 @@ function ReviewForm({ onSubmit }: { onSubmit(author: string, reviewerType: strin
         <textarea id="body" rows={4} placeholder="How did it go? Any tips for ordering?" value={body} onChange={(e) => setBody(e.target.value)} />
         {errors.body && <p className="field-error" role="alert">{errors.body}</p>}
       </div>
+      <PhotoField onChange={setPhoto} />
       <button type="submit" className="button button-full">Post review</button>
     </form>
+  );
+}
+
+// The diner's own photo when they've added one, otherwise the example image.
+// Meal photos come from diners, so adding one means writing a review.
+function MealHero({ meal, photoReviewId, onAdd }: { meal: MealType; photoReviewId?: number; onAdd(): void }) {
+  const mine = usePhotoUrl(photoReviewId);
+  return (
+    <>
+      {mine
+        ? <img className="meal-hero" src={mine} alt={`Your photo of ${meal.name}`} data-clarity-mask="true" />
+        : <Img className="meal-hero" src={meal.photo} alt={`Example image of ${meal.name}`} />}
+      <div className="meal-photo-note">
+        <p className="meta">{mine ? "Your photo. Only you can see it." : "Example image, not a diner's photo."}</p>
+        {!mine && <button type="button" className="button-secondary" onClick={onAdd}>Add a photo</button>}
+      </div>
+    </>
   );
 }
 
@@ -80,7 +147,6 @@ export function Meal() {
   const [writing, setWriting] = useState(false);
   const [posted, setPosted] = useState(false);
   const [earned, setEarned] = useState<string | null>(null);
-  const [photoNote, setPhotoNote] = useState(false);
   const meal = getMeal(Number(id));
   // Reaching a meal is the task testers are timed on.
   useEffect(() => { if (meal) trackEvent("meal_opened"); }, [meal]);
@@ -88,19 +154,15 @@ export function Meal() {
   if (!meal || !restaurant) return <NotFound />;
 
   const reviews = reviewsFor(meal.id);
+  // The newest photo this diner added for this meal leads the page.
+  const myPhotoReview = reviews.find((r) => r.hasPhoto && myReviews.some((m) => m.id === r.id));
   const upvoted = upvotedMeals.includes(meal.id);
   const saved = savedMeals.includes(meal.id);
 
   return (
     <>
       <BackLink fallback={`/restaurants/${restaurant.id}`} />
-      <Img className="meal-hero" src={meal.photo} alt={`Example image of ${meal.name}`} />
-      {/* Meal photos come from diners, so this is where they'd add one. */}
-      <div className="meal-photo-note">
-        <p className="meta">Example image, not a diner's photo. Photos from diners are coming.</p>
-        <button type="button" className="button-secondary" onClick={() => setPhotoNote(true)}>Add a photo</button>
-      </div>
-      {photoNote && <p role="status" className="meta">Coming soon: you'll be able to add your photo of this meal.</p>}
+      <MealHero meal={meal} photoReviewId={myPhotoReview?.id} onAdd={() => setWriting(true)} />
       <h1 className="identity-title">{meal.name}</h1>
       <Rating summary={summarize(reviews)} />
       {reviews.some((r) => r.rating > 0) && <p className="hint">Stars rate the food, not gluten safety.</p>}
@@ -145,8 +207,9 @@ export function Meal() {
 
       <Sheet open={writing} onClose={() => setWriting(false)} title="Write a review">
         <ReviewForm
-          onSubmit={(author, reviewerType, rating, body) => {
-            addReview(meal.id, { author, reviewerType, rating, body });
+          onSubmit={(author, reviewerType, rating, body, photo) => {
+            if (photo) trackEvent("review_photo_added");
+            addReview(meal.id, { author, reviewerType, rating, body, photo });
             trackEvent("review_posted");
             setWriting(false);
             setPosted(true);
