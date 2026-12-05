@@ -1,6 +1,6 @@
 // Small shared pieces, ported from the Go templates' design-system components.
 import { useEffect, useRef, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { reviewerBadge, reviewerLabel, shortDate, summarize, thumb, type Evidence, type Meal, type Restaurant, type RatingSummary, type Review } from "../lib/data";
 import { usePhotoUrl } from "../lib/photos";
 import { useStore } from "../lib/store";
@@ -20,7 +20,30 @@ export const Icons = {
   search: svg(<><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5L21 21" /></>, 24),
   bookmark: svg(<path d="M6 3h12v18l-6-4-6 4z" />, 24),
   profile: svg(<><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8" /></>, 24),
+  back: svg(<path d="M15 5l-7 7 7 7" />, 24),
+  save: svg(<path d="M6 3h12v18l-6-4-6 4z" />, 18),
+  saved: <svg className="icon icon-filled" width={18} height={18} viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" /></svg>,
+  camera: svg(<><path d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" /></>, 18),
+  pencil: svg(<><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13.5 6.5l4 4" /></>, 18),
+  thumbsUp: svg(<><path d="M7 11v9H4v-9z" /><path d="M7 11l4-7c1.5 0 2.5 1 2.5 2.5V10h5a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.3 20H7" /></>, 18),
+  search20: svg(<><circle cx="11" cy="11" r="7" /><path d="M16.5 16.5L21 21" /></>, 20),
 };
+
+// The bar at the top of a page you got to from somewhere else: Back, and the
+// page's name. Back returns the way you came; with no history it goes to fallback.
+export function ScreenHeader({ title, fallback }: { title: string; fallback: string }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  // "default" means this is the first page of the visit, so there's no Back.
+  return (
+    <header className="screen-header">
+      <button type="button" className="screen-back" aria-label="Back" onClick={() => (location.key === "default" ? navigate(fallback) : navigate(-1))}>
+        {Icons.back}
+      </button>
+      <span className="screen-header-title" aria-hidden="true">{title}</span>
+    </header>
+  );
+}
 
 export function Stars({ value, label }: { value: number; label: string }) {
   // Half-star steps only (design system).
@@ -130,9 +153,10 @@ export function MealRow({ meal, foodReviews, restaurantName }: { meal: Meal; foo
       <Img className="meal-thumb" src={thumb(meal.photo)} alt={meal.name} />
       <span className="meal-row-body">
         <span className="meal-row-name">{meal.name}</span>
-        {restaurantName && <span className="meta">at {restaurantName}</span>}
+        {restaurantName && <span className="meta">{restaurantName}</span>}
         <Rating summary={summarize(foodReviews)} />
-        <GFBadge meal={meal} />
+        {/* Lists hold GF meals, so only the exception gets a label. */}
+        {meal.gfStatus !== "gf" && <GFBadge meal={meal} />}
       </span>
       <span className="chevron" aria-hidden="true">›</span>
     </Link>
@@ -152,7 +176,7 @@ export function ReviewPhoto({ review }: { review: Review }) {
   return <img className="review-photo" src={url} alt={`Photo from ${review.author}'s review`} />;
 }
 
-export function ReviewItem({ review }: { review: Review }) {
+export function ReviewItem({ review, onEdit }: { review: Review; onEdit?(): void }) {
   const tag = reviewerLabel(review.reviewerType);
   const badge = reviewerBadge(useStore().reviewCountFor(review));
   return (
@@ -163,9 +187,15 @@ export function ReviewItem({ review }: { review: Review }) {
         <p className="review-sub">
           {review.rating > 0 && <Stars value={review.rating} label={`Food: ${review.rating} out of 5 stars`} />}
           <time dateTime={review.createdAt}>{shortDate(review.createdAt, true)}</time>
+          {review.editedAt && <span>· Edited</span>}
         </p>
         <p className="review-body">{review.body}</p>
         <ReviewPhoto review={review} />
+        {onEdit && (
+          <button type="button" className="text-action" onClick={onEdit}>
+            {Icons.pencil}Edit your review
+          </button>
+        )}
       </div>
     </li>
   );

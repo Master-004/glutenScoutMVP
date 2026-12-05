@@ -99,6 +99,14 @@ test("a review photo shows on the meal, survives a reload and goes when the revi
   await page.reload();
   await expect(page.getByAltText(/^Your photo of /)).toBeVisible();
 
+  // Editing the text keeps the photo.
+  await page.getByRole("button", { name: "Edit your review" }).click();
+  const edit = page.getByRole("dialog", { name: /^Edit your review/ });
+  await expect(edit.getByAltText("The photo you picked")).toBeVisible();
+  await edit.getByLabel("Your review").fill("Here's what it looked like, edited.");
+  await edit.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByAltText("Photo from Anonymous's review")).toBeVisible();
+
   await page.getByRole("navigation").getByText("My Meals").click();
   await page.getByRole("button", { name: /Delete review/ }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Yes, delete" }).click();
@@ -117,4 +125,31 @@ test("the Dashboard shows top-rated meals by kind of food", async ({ page }) => 
   const list = page.getByRole("list", { name: "Top-rated salads" });
   await list.getByRole("link").first().click();
   await expect(page).toHaveURL(/\/meals\/\d+/);
+});
+
+test("a diner can edit their own review, and it says it was edited", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Celiac" }).click();
+  await page.goto("/meals/1");
+  await page.getByRole("button", { name: "Write a review" }).click();
+  const form = page.getByRole("dialog");
+  await form.getByText("3 stars").click();
+  await form.getByLabel("Your review").fill("Good crust.");
+  await form.getByRole("button", { name: "Post review" }).click();
+
+  // Other diners' reviews can't be edited.
+  await expect(page.getByRole("button", { name: "Edit your review" })).toHaveCount(1);
+  await page.getByRole("button", { name: "Edit your review" }).click();
+  const edit = page.getByRole("dialog", { name: /^Edit your review/ });
+  await expect(edit.getByLabel("Your review")).toHaveValue("Good crust.");
+  await edit.getByText("5 stars").click();
+  await edit.getByLabel("Your review").fill("Great crust, and they changed gloves.");
+  await edit.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Great crust, and they changed gloves.")).toBeVisible();
+  await expect(page.getByText("· Edited")).toBeVisible();
+
+  // The same review can be edited from My Meals.
+  await page.getByRole("navigation").getByText("My Meals").click();
+  await page.getByRole("button", { name: /^Edit your review of / }).click();
+  await expect(page.getByRole("dialog", { name: /^Edit your review/ }).getByLabel("Your review")).toHaveValue("Great crust, and they changed gloves.");
 });

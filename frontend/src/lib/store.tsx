@@ -48,6 +48,8 @@ interface Store extends Saved {
   toggleSavedMeal(id: number): void;
   toggleUpvote(id: number): void;
   addReview(mealId: number, input: ReviewInput): void;
+  // photo: undefined keeps the current photo, null removes it, a Blob replaces it.
+  editReview(id: number, input: ReviewInput, photo: Blob | null | undefined): void;
   deleteReview(id: number): void;
   setTheme(theme: Theme): void;
   finishStart(reviewerType: string | null): void;
@@ -105,6 +107,25 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           createdAt: new Date().toISOString(),
           ...(input.photo ? { hasPhoto: true } : {}),
         }],
+      }));
+    },
+    // The review keeps its place and date; "Edited" shows it changed.
+    editReview: (id, input, photo) => {
+      if (photo) savePhoto(id, photo);
+      if (photo === null) deletePhoto(id);
+      update((s) => ({
+        myReviews: s.myReviews.map((r) => {
+          if (r.id !== id) return r;
+          const next: Review = {
+            ...r, author: input.author.trim() || "Anonymous", body: input.body.trim(),
+            reviewerType: input.reviewerType,
+            rating: input.reviewerType === "restaurant" ? 0 : input.rating,
+            editedAt: new Date().toISOString(),
+          };
+          if (photo) next.hasPhoto = true;
+          if (photo === null) delete next.hasPhoto;
+          return next;
+        }),
       }));
     },
     // Only this visitor's own reviews can be deleted; sample reviews aren't in this list.

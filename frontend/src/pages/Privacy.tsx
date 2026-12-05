@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { clarityEnabled } from "../lib/clarity";
 import { monitoringEnabled } from "../lib/monitoring";
 import { useStore } from "../lib/store";
-import { BackLink } from "./Restaurant";
+import { ScreenHeader } from "../components/ui";
 
 // DRAFT wording, based on Microsoft's sample disclosure. Review it before
 // turning Clarity on.
@@ -10,7 +10,7 @@ export function Privacy() {
   const { started } = useStore();
   return (
     <>
-      <BackLink fallback="/" />
+      <ScreenHeader title="Privacy" fallback="/" />
       <h1 className="page-title">Privacy</h1>
       <p>GlutenScout is a prototype for people 18 and older. It uses sample data about fictional restaurants.</p>
       <h2 className="section-header">What stays on your device</h2>

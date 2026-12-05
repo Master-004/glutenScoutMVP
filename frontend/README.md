@@ -69,7 +69,7 @@ Clarity stays off until `VITE_CLARITY_ID` is set. With no ID, the script never l
 
 - It starts only after the start screen, so the dietary choice there is never recorded. People can turn it off in Profile.
 - Tags: none right now. `tagSession()` is there for the next A/B comparison.
-- Events: `tile_<id>`, `top_<category>` (Top-rated chips), `meal_opened`, `safety_sheet_opened`, `call_tapped`, `photos_opened`, `restaurant_saved`, `meal_saved`, `review_posted`, `review_photo_added`, `practice_opened`, `meal_removed`, `place_removed`, `review_removed`.
+- Events: `tile_<id>`, `top_<category>` (Top-rated chips), `review_edited`, `meal_opened`, `safety_sheet_opened`, `call_tapped`, `photos_opened`, `restaurant_saved`, `meal_saved`, `review_posted`, `review_photo_added`, `practice_opened`, `meal_removed`, `place_removed`, `review_removed`.
 - Never add a reviewer type to a tag or event.
 - Page addresses are recorded, and they include search text (`?q=`).
 
