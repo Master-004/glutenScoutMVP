@@ -2,12 +2,14 @@ import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CityPicker } from "../components/CityPicker";
 import { RestaurantRow } from "../components/RestaurantRow";
-import { cities, getRestaurant, search, TILES, type Tile } from "../lib/data";
+import { BadgeChip } from "../components/ui";
+import { cities, earnedBadges, getRestaurant, search, TILES, type Tile } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
 
 export function Dashboard() {
-  const { citySlug, savedRestaurants } = useStore();
+  const { citySlug, savedRestaurants, myReviews } = useStore();
+  const badges = earnedBadges(myReviews.length);
   const navigate = useNavigate();
   const picker = useRef<HTMLSelectElement>(null);
   const [needCity, setNeedCity] = useState(false);
@@ -31,6 +33,13 @@ export function Dashboard() {
         <div>
           <h1 className="identity-title">Hi, I'm Scout.</h1>
           <p className="identity-text">Let's find a meal you can feel good about.</p>
+          {/* Earned badges stay in view, which testers wanted from the Scout videos. */}
+          {badges.length > 0 && (
+            <Link to="/profile" className="badge-row" aria-label={`Your badges: ${badges.map((b) => b.label).join(", ")}`}>
+              <span className="badge-row-label" aria-hidden="true">Your badges</span>
+              {badges.map((b) => <BadgeChip key={b.id} label={b.label} />)}
+            </Link>
+          )}
         </div>
       </section>
 

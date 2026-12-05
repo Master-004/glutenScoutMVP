@@ -33,7 +33,7 @@ export function stopClarity() {
   window.clarity?.("consent", false);
 }
 
-// Labels a session so recordings can be compared, e.g. videos on vs off.
+// Labels a session so recordings can be compared, e.g. version A vs B.
 export function tagSession(key: string, value: string) {
   window.clarity?.("set", key, value);
 }

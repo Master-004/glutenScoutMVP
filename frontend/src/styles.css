@@ -291,20 +291,6 @@ input[type="search"], input:not([type]), textarea {
 .meal-photo-note .button-secondary { flex: none; }
 .filter-note { margin-top: calc(var(--space-2) * -1); }
 
-/* ---------- Scout video overlay: white card, because the clips have white backgrounds ---------- */
-.video-overlay { position: fixed; z-index: 50; inset: 0; display: grid; place-items: center; padding: var(--space-4); background: var(--scrim); }
-.video-card { width: min(320px, 100%); max-height: 100%; display: flex; flex-direction: column; align-items: center; padding: var(--space-3); border-radius: var(--radius-lg); background: #ffffff; color: #2b2b2b; }
-.video-card video {
-  display: block; width: 100%; max-height: 60dvh; object-fit: contain;
-  /* Fades any leftover edge into the white card. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent);
-  mask-composite: intersect;
-}
-.video-caption { margin: var(--space-2) 0; font-size: 16px; font-weight: 800; text-align: center; }
-.video-skip { min-width: 96px; min-height: 44px; padding: 8px 20px; border: 1px solid #e0e0e0; border-radius: var(--radius-md); background: #ffffff; color: #2b2b2b; font-size: 14px; font-weight: 600; }
-.video-skip:focus-visible { outline-color: #0f7b4a; }
 
 /* ---------- Wider screens: the tab bar becomes a top nav ---------- */
 @media (min-width: 768px) {
@@ -342,3 +328,13 @@ input[type="search"], input:not([type]), textarea {
 .evidence-note { margin: var(--space-1) 0 0; }
 .call-ahead { margin: var(--space-4) 0 var(--space-2); }
 @media (prefers-reduced-motion: reduce) { .practice-title::after { transition: none; } }
+
+/* Badges */
+.badge-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.badge-chip > span { color: var(--brand-ink); }
+.badge-chip.is-locked { color: var(--ink-secondary); }
+.badge-chip.is-locked > span { color: var(--ink-secondary); }
+.badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin-top: var(--space-2); text-decoration: none; }
+.badge-shelf ul { display: grid; gap: var(--space-2); margin-bottom: var(--space-2); }
+.badge-shelf li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.badge-row-label { color: var(--ink-secondary); font-size: 12px; font-weight: 700; }
