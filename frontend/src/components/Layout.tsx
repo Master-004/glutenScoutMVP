@@ -9,7 +9,7 @@ import { Icons } from "./ui";
 const TABS = [
   { to: "/", label: "Dashboard", icon: Icons.dashboard, end: true },
   { to: "/search", label: "Search", icon: Icons.search, end: false },
-  { to: "/saved", label: "Saved", icon: Icons.bookmark, end: false },
+  { to: "/my-meals", label: "My Meals", icon: Icons.bookmark, end: false },
   { to: "/profile", label: "Profile", icon: Icons.profile, end: false },
 ];
 

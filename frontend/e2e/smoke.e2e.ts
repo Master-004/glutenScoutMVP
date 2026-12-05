@@ -35,3 +35,26 @@ test("an unknown address shows a page, not a blank screen", async ({ page }) => 
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
   await expect(page.getByRole("navigation").getByText("Search")).toBeVisible();
 });
+
+test("a saved meal shows up in My Meals and can be removed after a yes/no check", async ({ page }) => {
+  await page.goto("/?videos=off");
+  await page.getByRole("button", { name: "Celiac" }).click();
+  await page.goto("/meals/1?videos=off");
+  const mealName = await page.getByRole("heading", { level: 1 }).innerText();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Saved", exact: true })).toBeVisible();
+
+  await page.getByRole("navigation").getByText("My Meals").click();
+  await expect(page).toHaveURL(/\/my-meals/);
+  await expect(page.getByRole("link", { name: new RegExp(mealName) })).toBeVisible();
+
+  await page.getByRole("button", { name: `Remove ${mealName}` }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("button", { name: "No, keep it" }).click();
+  await expect(page.getByRole("link", { name: new RegExp(mealName) })).toBeVisible();
+
+  await page.getByRole("button", { name: `Remove ${mealName}` }).click();
+  await dialog.getByRole("button", { name: "Yes, remove" }).click();
+  await expect(page.getByText(`Removed ${mealName}.`)).toBeVisible();
+  await expect(page.getByText("No saved meals yet.", { exact: false })).toBeVisible();
+});

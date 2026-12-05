@@ -106,6 +106,25 @@ export function Sheet({ open, onClose, title, children, footer }: {
   );
 }
 
+// A yes/no check before anything is removed. "No" is the safe choice, so it's first.
+export function Confirm({ open, title, message, confirmLabel, onConfirm, onCancel }: {
+  open: boolean; title: string; message: string; confirmLabel: string; onConfirm(): void; onCancel(): void;
+}) {
+  return (
+    <Sheet
+      open={open} onClose={onCancel} title={title}
+      footer={
+        <div className="confirm-actions">
+          <button type="button" className="button-secondary" onClick={onCancel}>No, keep it</button>
+          <button type="button" className="button" onClick={onConfirm}>{confirmLabel}</button>
+        </div>
+      }
+    >
+      <p>{message}</p>
+    </Sheet>
+  );
+}
+
 export function MealRow({ meal, foodReviews }: { meal: Meal; foodReviews: Review[] }) {
   return (
     <Link className="meal-row" to={`/meals/${meal.id}`}>
