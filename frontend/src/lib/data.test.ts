@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { age, badgeEarnedAt, earnedBadges, reviewerBadge, evidenceFor, evidenceSummary, sortedPrecautions, cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, validateReview, type Review } from "./data";
+import { age, badgeEarnedAt, earnedBadges, reviewerBadge, evidenceFor, evidenceSummary, sortedPrecautions, cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, topMeals, MEAL_CATEGORIES, validateReview, type Review } from "./data";
 
 const PROVO = 1;
+const getRestaurantCity = (id: number) => restaurants.find((r) => r.id === id)?.cityId;
 const names = (r: ReturnType<typeof search>) => r.map((x) => x.restaurant.name);
 
 describe("safetyStatus", () => {
@@ -68,6 +69,37 @@ describe("badges", () => {
     expect(reviewerBadge(1)).toBeUndefined();
     expect(reviewerBadge(4)?.label).toBe("Regular reviewer");
     expect(reviewerBadge(9)?.label).toBe("Top reviewer");
+  });
+});
+
+describe("topMeals", () => {
+  const review = (mealId: number, rating: number, id = 0) => ({ id, mealId, rating, author: "", body: "", reviewerType: "celiac", createdAt: "2026-12-01" }) as Review;
+  it("lists only rated, gluten-free meals of that kind in that city", () => {
+    for (const city of cities) for (const c of MEAL_CATEGORIES) {
+      for (const t of topMeals(city.id, c.id, sampleReviews, 10)) {
+        expect(t.restaurant.cityId).toBe(city.id);
+        expect(t.meal).toMatchObject({ foodType: c.id, gfStatus: "gf" });
+        expect(t.summary.ratingCount).toBeGreaterThan(0);
+        expect(t.summary.average).toBeGreaterThanOrEqual(3.5);
+      }
+    }
+  });
+  it("ranks many good ratings above one perfect one", () => {
+    const [a, b] = meals.filter((m) => m.gfStatus === "gf" && m.foodType === "entree" && getRestaurantCity(m.restaurantId) === PROVO);
+    const reviews = [review(a.id, 5), review(b.id, 5), review(b.id, 5), review(b.id, 4)];
+    expect(topMeals(PROVO, "entree", reviews).map((t) => t.meal.id)).toEqual([b.id, a.id]);
+  });
+  it("leaves out poorly rated meals", () => {
+    const m = meals.find((x) => x.gfStatus === "gf" && x.foodType === "salad")!;
+    const city = getRestaurantCity(m.restaurantId)!;
+    expect(topMeals(city, "salad", [review(m.id, 2)])).toEqual([]);
+  });
+  it("shows up to three, and something in every city for mains", () => {
+    for (const city of cities) {
+      const top = topMeals(city.id, "entree", sampleReviews);
+      expect(top.length).toBeGreaterThan(0);
+      expect(top.length).toBeLessThanOrEqual(3);
+    }
   });
 });
 

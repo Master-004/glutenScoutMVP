@@ -105,3 +105,16 @@ test("a review photo shows on the meal, survives a reload and goes when the revi
   await page.goto("/meals/1");
   await expect(page.getByAltText(/^Example image of /)).toBeVisible();
 });
+
+test("the Dashboard shows top-rated meals by kind of food", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Celiac" }).click();
+  await expect(page.getByRole("heading", { name: /^Top-rated in / })).toHaveCount(0);
+  await page.getByLabel("Your city").selectOption({ index: 1 });
+
+  await expect(page.getByRole("heading", { name: /^Top-rated in / })).toBeVisible();
+  await page.getByRole("group", { name: "Kind of food" }).getByRole("button", { name: "Salads" }).click();
+  const list = page.getByRole("list", { name: "Top-rated salads" });
+  await list.getByRole("link").first().click();
+  await expect(page).toHaveURL(/\/meals\/\d+/);
+});

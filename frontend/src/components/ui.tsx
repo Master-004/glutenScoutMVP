@@ -124,12 +124,13 @@ export function Confirm({ open, title, message, confirmLabel, onConfirm, onCance
   );
 }
 
-export function MealRow({ meal, foodReviews }: { meal: Meal; foodReviews: Review[] }) {
+export function MealRow({ meal, foodReviews, restaurantName }: { meal: Meal; foodReviews: Review[]; restaurantName?: string }) {
   return (
     <Link className="meal-row" to={`/meals/${meal.id}`}>
       <Img className="meal-thumb" src={thumb(meal.photo)} alt={meal.name} />
       <span className="meal-row-body">
         <span className="meal-row-name">{meal.name}</span>
+        {restaurantName && <span className="meta">at {restaurantName}</span>}
         <Rating summary={summarize(foodReviews)} />
         <GFBadge meal={meal} />
       </span>
