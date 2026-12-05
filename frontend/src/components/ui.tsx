@@ -12,7 +12,6 @@ export const Icons = {
   conflict: svg(<><path d="M12 3l10 18H2z" /><path d="M12 10v5M12 18v.01" /></>, 16),
   unknown: svg(<><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17v.01" /></>, 16),
   clock: svg(<><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, 16),
-  x: svg(<><circle cx="12" cy="12" r="9" /><path d="M9 9l6 6M15 9l-6 6" /></>, 16),
   group: svg(<><circle cx="9" cy="8" r="3" /><circle cx="17" cy="9" r="2.5" /><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 5.5 2.2 5.5 5.5" /></>, 16),
   // Plain clipboard, no checkmark: a check would contradict "Reports disagree".
   clipboard: svg(<><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3" /></>, 26),
@@ -51,7 +50,6 @@ export function Rating({ summary }: { summary: RatingSummary }) {
 
 export function GFBadge({ meal }: { meal: Meal }) {
   if (meal.gfStatus === "cross_contact") return <span className="badge badge-conflict">{Icons.conflict}Cross-contact risk</span>;
-  if (meal.gfStatus === "contains") return <span className="badge badge-contains">{Icons.x}Contains gluten</span>;
   return <span className="badge badge-confirmed">{Icons.check}GF option</span>;
 }
 
@@ -103,6 +101,25 @@ export function Sheet({ open, onClose, title, children, footer }: {
         {footer && <div className="sheet-foot">{footer}</div>}
       </div>
     </dialog>
+  );
+}
+
+// A yes/no check before anything is removed. "No" is the safe choice, so it's first.
+export function Confirm({ open, title, message, confirmLabel, onConfirm, onCancel }: {
+  open: boolean; title: string; message: string; confirmLabel: string; onConfirm(): void; onCancel(): void;
+}) {
+  return (
+    <Sheet
+      open={open} onClose={onCancel} title={title}
+      footer={
+        <div className="confirm-actions">
+          <button type="button" className="button-secondary" onClick={onCancel}>No, keep it</button>
+          <button type="button" className="button" onClick={onConfirm}>{confirmLabel}</button>
+        </div>
+      }
+    >
+      <p>{message}</p>
+    </Sheet>
   );
 }
 

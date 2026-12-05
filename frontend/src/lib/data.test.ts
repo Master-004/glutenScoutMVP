@@ -24,7 +24,7 @@ describe("search", () => {
     const maple = search({ cityId: PROVO, tile: getTile("desserts") }).find((r) => r.restaurant.name === "Maple & Sage Kitchen");
     expect(maple).toMatchObject({ gfCount: 1, countNoun: "dessert" });
   });
-  it("leaves out a restaurant whose only dessert contains gluten", () => {
+  it("leaves out a restaurant with no gluten-free dessert", () => {
     expect(names(search({ cityId: PROVO, tile: getTile("desserts") }))).not.toContain("Cluck Shack");
   });
   it("groups pizza under Italian", () => {
@@ -57,7 +57,7 @@ describe("sample data", () => {
   });
   it("has enough content to feel real", () => {
     expect(restaurants.length).toBe(30);
-    expect(meals.length).toBeGreaterThanOrEqual(140);
+    expect(meals.length).toBeGreaterThanOrEqual(110);
     expect(sampleReviews.length).toBeGreaterThanOrEqual(110);
   });
   it("gives every restaurant a restaurant, prep and menu photo", () => {

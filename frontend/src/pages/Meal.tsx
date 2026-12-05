@@ -77,7 +77,7 @@ function ReviewForm({ onSubmit }: { onSubmit(author: string, reviewerType: strin
 
 export function Meal() {
   const { id } = useParams();
-  const { reviewsFor, addReview, upvotedMeals, toggleUpvote, videos } = useStore();
+  const { reviewsFor, addReview, upvotedMeals, toggleUpvote, savedMeals, toggleSavedMeal, videos } = useStore();
   const [writing, setWriting] = useState(false);
   const [celebrating, setCelebrating] = useState(false);
   const [posted, setPosted] = useState(false);
@@ -91,6 +91,7 @@ export function Meal() {
 
   const reviews = reviewsFor(meal.id);
   const upvoted = upvotedMeals.includes(meal.id);
+  const saved = savedMeals.includes(meal.id);
 
   return (
     <>
@@ -118,6 +119,12 @@ export function Meal() {
         </button>
         {/* Copy rule: an upvote means it went well for one diner, not "safe". */}
         <span className="hint">Upvote if you'd order this again</span>
+        <button
+          type="button" className="save-button meal-save" aria-pressed={saved}
+          onClick={() => { if (!saved) trackEvent("meal_saved"); toggleSavedMeal(meal.id); }}
+        >
+          {saved ? "Saved" : "Save"}
+        </button>
       </div>
 
       <section id="reviews" aria-labelledby="reviews-heading">

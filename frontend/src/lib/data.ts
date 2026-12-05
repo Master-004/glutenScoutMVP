@@ -2,7 +2,8 @@
 // sample.json is exported from the Go app's seed data (fictional restaurants).
 import sample from "../data/sample.json";
 
-export type GFStatus = "gf" | "cross_contact" | "contains";
+// Meals that contain gluten are left out: testers found them confusing.
+export type GFStatus = "gf" | "cross_contact";
 export type Evidence = "confirmed" | "conflict" | "unverified";
 
 export interface City { id: number; name: string; state: string; slug: string }

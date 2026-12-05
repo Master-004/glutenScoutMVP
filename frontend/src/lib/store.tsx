@@ -1,5 +1,5 @@
-// What the prototype remembers for one visitor: chosen city, saved places, new
-// reviews, upvotes. It lives in the browser because there are no accounts yet,
+// What the prototype remembers for one visitor: chosen city, saved meals and
+// places, new reviews, upvotes. It lives in the browser because there are no accounts yet,
 // and starts empty, which is what a real first-time user sees.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { sampleReviews, type Review, type ReviewInput } from "./data";
@@ -10,6 +10,7 @@ export type Theme = "auto" | "light" | "dark";
 interface Saved {
   citySlug: string | null;
   savedRestaurants: number[];
+  savedMeals: number[];
   upvotedMeals: number[];
   myReviews: Review[];
   theme: Theme;
@@ -20,7 +21,7 @@ interface Saved {
   recording: boolean; // allows Clarity, once it's turned on for the app
 }
 const EMPTY: Saved = {
-  citySlug: null, savedRestaurants: [], upvotedMeals: [], myReviews: [], theme: "auto", videos: true, introSeen: false,
+  citySlug: null, savedRestaurants: [], savedMeals: [], upvotedMeals: [], myReviews: [], theme: "auto", videos: true, introSeen: false,
   started: false, reviewerType: null, recording: true,
 };
 const KEY = "glutenscout-prototype";
@@ -45,8 +46,10 @@ function persist(state: Saved) {
 interface Store extends Saved {
   setCity(slug: string): void;
   toggleSaved(id: number): void;
+  toggleSavedMeal(id: number): void;
   toggleUpvote(id: number): void;
   addReview(mealId: number, input: ReviewInput): void;
+  deleteReview(id: number): void;
   setTheme(theme: Theme): void;
   setVideos(on: boolean): void;
   markIntroSeen(): void;
@@ -90,6 +93,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     ...state,
     setCity: (citySlug) => update(() => ({ citySlug })),
     toggleSaved: (id) => update((s) => ({ savedRestaurants: toggled(s.savedRestaurants, id) })),
+    toggleSavedMeal: (id) => update((s) => ({ savedMeals: toggled(s.savedMeals, id) })),
     toggleUpvote: (id) => update((s) => ({ upvotedMeals: toggled(s.upvotedMeals, id) })),
     addReview: (mealId, input) => update((s) => ({
       myReviews: [...s.myReviews, {
@@ -99,6 +103,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         createdAt: new Date().toISOString(),
       }],
     })),
+    // Only this visitor's own reviews can be deleted; sample reviews aren't in this list.
+    deleteReview: (id) => update((s) => ({ myReviews: s.myReviews.filter((r) => r.id !== id) })),
     setTheme: (theme) => update(() => ({ theme })),
     setVideos: (videos) => update(() => ({ videos })),
     markIntroSeen: () => update(() => ({ introSeen: true })),
@@ -113,7 +119,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         window.setTimeout(() => window.location.reload(), 50);
       }
     },
-    reset: () => update((s) => ({ ...s, savedRestaurants: [], upvotedMeals: [], myReviews: [] })),
+    reset: () => update((s) => ({ ...s, savedRestaurants: [], savedMeals: [], upvotedMeals: [], myReviews: [] })),
     // Newest first, with this visitor's own reviews included.
     reviewsFor: (mealId) => [...sampleReviews, ...state.myReviews]
       .filter((r) => r.mealId === mealId)
