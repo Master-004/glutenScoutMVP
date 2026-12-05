@@ -1,7 +1,7 @@
 // Small shared pieces, ported from the Go templates' design-system components.
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { reviewerLabel, shortDate, summarize, thumb, type Evidence, type Meal, type Restaurant, type RatingSummary, type Review } from "../lib/data";
+import { reviewerBadge, reviewerLabel, shortDate, summarize, thumb, type Evidence, type Meal, type Restaurant, type RatingSummary, type Review } from "../lib/data";
 import { useStore } from "../lib/store";
 
 const svg = (children: ReactNode, size = 20) => (
@@ -137,13 +137,19 @@ export function MealRow({ meal, foodReviews }: { meal: Meal; foodReviews: Review
   );
 }
 
+// Earned badges, shown wherever they're mentioned so they always look the same.
+export function BadgeChip({ label, locked = false }: { label: string; locked?: boolean }) {
+  return <span className={`badge-chip${locked ? " is-locked" : ""}`}><span aria-hidden="true">{locked ? "○" : "★"}</span> {label}</span>;
+}
+
 export function ReviewItem({ review }: { review: Review }) {
   const tag = reviewerLabel(review.reviewerType);
+  const badge = reviewerBadge(useStore().reviewCountFor(review));
   return (
     <li className="review" data-clarity-mask="true">
       <span className="avatar" aria-hidden="true">{review.author.charAt(0).toUpperCase()}</span>
       <div>
-        <p className="review-meta"><strong>{review.author}</strong>{tag && <span className="reviewer-tag">{tag}</span>}</p>
+        <p className="review-meta"><strong>{review.author}</strong>{tag && <span className="reviewer-tag">{tag}</span>}{badge && <BadgeChip label={badge.label} />}</p>
         <p className="review-sub">
           {review.rating > 0 && <Stars value={review.rating} label={`Food: ${review.rating} out of 5 stars`} />}
           <time dateTime={review.createdAt}>{shortDate(review.createdAt, true)}</time>

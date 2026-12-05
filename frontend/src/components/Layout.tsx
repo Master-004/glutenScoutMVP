@@ -1,8 +1,6 @@
-import { useCallback } from "react";
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from "react-router-dom";
 import { clarityEnabled } from "../lib/clarity";
 import { useStore } from "../lib/store";
-import { ScoutVideo } from "./ScoutVideo";
 import { Start } from "./Start";
 import { Icons } from "./ui";
 
@@ -14,12 +12,10 @@ const TABS = [
 ];
 
 export function Layout() {
-  const { videos, introSeen, started, markIntroSeen } = useStore();
-  const finishIntro = useCallback(() => markIntroSeen(), [markIntroSeen]);
+  const { started } = useStore();
   const { pathname } = useLocation();
   // The privacy page has to be readable before someone gets past the start screen.
   const onPrivacy = pathname === "/privacy";
-  const playingIntro = videos && !introSeen && !onPrivacy;
   return (
     <div className={`app${started ? "" : " app-start"}`}>
       {started || onPrivacy ? <>
@@ -33,15 +29,12 @@ export function Layout() {
       <main className="page">
         <Outlet />
       </main>
-      </> : <Start ready={!playingIntro} />}
+      </> : <Start />}
       <footer className="disclaimer">
         GlutenScout info comes from the community and may be out of date. Always confirm with the restaurant before ordering.
         {clarityEnabled && <> We use Microsoft Clarity to see how this prototype is used. <Link to="/privacy">Privacy</Link></>}
       </footer>
       <ScrollRestoration />
-      {playingIntro && (
-        <ScoutVideo src="/videos/scout-intro.mp4" caption="Let's find some gluten-free meals together" onDone={finishIntro} />
-      )}
     </div>
   );
 }

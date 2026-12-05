@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { age, evidenceFor, evidenceSummary, sortedPrecautions, cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, validateReview, type Review } from "./data";
+import { age, badgeEarnedAt, earnedBadges, reviewerBadge, evidenceFor, evidenceSummary, sortedPrecautions, cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, validateReview, type Review } from "./data";
 
 const PROVO = 1;
 const names = (r: ReturnType<typeof search>) => r.map((x) => x.restaurant.name);
@@ -54,6 +54,20 @@ describe("safety evidence", () => {
     expect(age("2026-11-20", today)).toBe("14 days ago");
     expect(age("2026-09-04", today)).toBe("2 months ago");
     expect(age("2025-11-01", today)).toBe("1 year ago");
+  });
+});
+
+describe("badges", () => {
+  it("are earned at 1, 3 and 5 reviews", () => {
+    expect(earnedBadges(0)).toEqual([]);
+    expect(earnedBadges(3).map((b) => b.label)).toEqual(["First review", "Regular reviewer"]);
+    expect(badgeEarnedAt(5)?.label).toBe("Top reviewer");
+    expect(badgeEarnedAt(4)).toBeUndefined();
+  });
+  it("show beside other diners only from 3 reviews, with the highest one", () => {
+    expect(reviewerBadge(1)).toBeUndefined();
+    expect(reviewerBadge(4)?.label).toBe("Regular reviewer");
+    expect(reviewerBadge(9)?.label).toBe("Top reviewer");
   });
 });
 

@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ScoutVideo } from "../components/ScoutVideo";
-import { GFBadge, Img, Rating, ReviewItem, Sheet } from "../components/ui";
-import { getMeal, getRestaurant, REVIEWER_TYPES, reviewerLabel, summarize, validateReview, type ReviewErrors } from "../lib/data";
+import { BadgeChip, GFBadge, Img, Rating, ReviewItem, Sheet } from "../components/ui";
+import { badgeEarnedAt, getMeal, getRestaurant, REVIEWER_TYPES, reviewerLabel, summarize, validateReview, type ReviewErrors } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
 import { NotFound } from "./NotFound";
@@ -77,12 +76,11 @@ function ReviewForm({ onSubmit }: { onSubmit(author: string, reviewerType: strin
 
 export function Meal() {
   const { id } = useParams();
-  const { reviewsFor, addReview, upvotedMeals, toggleUpvote, savedMeals, toggleSavedMeal, videos } = useStore();
+  const { reviewsFor, addReview, upvotedMeals, toggleUpvote, savedMeals, toggleSavedMeal, myReviews } = useStore();
   const [writing, setWriting] = useState(false);
-  const [celebrating, setCelebrating] = useState(false);
   const [posted, setPosted] = useState(false);
+  const [earned, setEarned] = useState<string | null>(null);
   const [photoNote, setPhotoNote] = useState(false);
-  const finish = useCallback(() => setCelebrating(false), []);
   const meal = getMeal(Number(id));
   // Reaching a meal is the task testers are timed on.
   useEffect(() => { if (meal) trackEvent("meal_opened"); }, [meal]);
@@ -132,7 +130,12 @@ export function Meal() {
           <h2 id="reviews-heading" className="section-header">Reviews ({reviews.length})</h2>
           <button type="button" className="button" onClick={() => setWriting(true)}>Write a review</button>
         </div>
-        {posted && <p className="form-success" role="status">✓ Thanks! Your review was posted.</p>}
+        {posted && (
+          <p className="form-success" role="status">
+            ✓ Thanks! Your review was posted.
+            {earned && <> Badge earned: <BadgeChip label={earned} /> <Link to="/profile">See your badges</Link></>}
+          </p>
+        )}
         {reviews.length ? (
           <ol className="review-list">{reviews.map((r) => <ReviewItem key={r.id} review={r} />)}</ol>
         ) : (
@@ -147,12 +150,11 @@ export function Meal() {
             trackEvent("review_posted");
             setWriting(false);
             setPosted(true);
-            // The reward for reviewing, so nobody is made to wait for it.
-            if (videos) setCelebrating(true);
+            // The reward for reviewing: a badge that stays, instead of a video.
+            setEarned(badgeEarnedAt(myReviews.length + 1)?.label ?? null);
           }}
         />
       </Sheet>
-      {celebrating && <ScoutVideo src="/videos/scout-badge.mp4" caption="Review badge earned!" onDone={finish} />}
     </>
   );
 }

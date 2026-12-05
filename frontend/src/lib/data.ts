@@ -90,6 +90,26 @@ export const REVIEWER_TYPES = [
 ];
 export const reviewerLabel = (value: string) => REVIEWER_TYPES.find((t) => t.value === value)?.label ?? "";
 
+// Earned by writing reviews. They replace the Scout videos: testers liked
+// badges that stay visible, not clips that play once. A badge rates how much
+// someone has reviewed, never how safe a meal is.
+export const BADGES = [
+  { id: "first", label: "First review", need: 1 },
+  { id: "regular", label: "Regular reviewer", need: 3 },
+  { id: "top", label: "Top reviewer", need: 5 },
+] as const;
+export type Badge = (typeof BADGES)[number];
+export const earnedBadges = (reviewCount: number): Badge[] => BADGES.filter((b) => reviewCount >= b.need);
+// The badge shown beside other diners' names. "First review" is left off,
+// since nearly everyone has it and it says little about the reviewer.
+export function reviewerBadge(reviewCount: number): Badge | undefined {
+  return earnedBadges(reviewCount).filter((b) => b.id !== "first").pop();
+}
+// A badge that writing one more review would earn, for the "posted" message.
+export const badgeEarnedAt = (reviewCount: number) => BADGES.find((b) => b.need === reviewCount);
+// Reviews are counted per name and reviewer type, since there are no accounts.
+export const reviewerKey = (r: Pick<Review, "author" | "reviewerType">) => `${r.author}|${r.reviewerType}`;
+
 // Dates are stored without a time, so read them as UTC: otherwise "Sep 12"
 // can show as "Sep 11" west of Greenwich.
 export function shortDate(iso: string, withYear = false): string {

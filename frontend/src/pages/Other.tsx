@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { clarityEnabled } from "../lib/clarity";
-import { REVIEWER_TYPES } from "../lib/data";
+import { BadgeChip } from "../components/ui";
+import { BADGES, REVIEWER_TYPES } from "../lib/data";
 import { useStore, type Theme } from "../lib/store";
 
 const THEMES: { value: Theme; label: string }[] = [
@@ -8,14 +9,30 @@ const THEMES: { value: Theme; label: string }[] = [
 ];
 
 // A placeholder until accounts exist. It holds the settings the old header had
-// and the switch for comparing the app with and without videos.
+// and the badges earned for reviewing.
 export function Profile() {
-  const { theme, setTheme, videos, setVideos, myReviews, savedRestaurants, savedMeals, reset, reviewerType, setReviewerType, restart, recording, setRecording } = useStore();
+  const { theme, setTheme, myReviews, savedRestaurants, savedMeals, reset, reviewerType, setReviewerType, restart, recording, setRecording } = useStore();
   return (
     <>
       <h1 className="page-title">Profile</h1>
       <p>Accounts aren't part of this prototype. Everything you do here stays in this browser.</p>
       <p className="meta" data-clarity-mask="true">{savedMeals.length} saved {savedMeals.length === 1 ? "meal" : "meals"} · {savedRestaurants.length} saved {savedRestaurants.length === 1 ? "place" : "places"} · {myReviews.length} {myReviews.length === 1 ? "review" : "reviews"} written</p>
+
+      <section aria-labelledby="badges-heading" className="badge-shelf">
+        <h2 id="badges-heading" className="section-header">Your badges</h2>
+        <ul>
+          {BADGES.map((b) => {
+            const toGo = b.need - myReviews.length;
+            return (
+              <li key={b.id}>
+                <BadgeChip label={b.label} locked={toGo > 0} />
+                <span className="meta">{toGo > 0 ? `Write ${toGo} more ${toGo === 1 ? "review" : "reviews"}` : "Earned"}</span>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="hint">Badges show next to your name on reviews, so other diners can see how much you've reviewed.</p>
+      </section>
 
       <fieldset className="field" data-clarity-mask="true">
         <legend>Which describes you?</legend>
@@ -41,10 +58,6 @@ export function Profile() {
           ))}
         </div>
       </fieldset>
-      <label className="toggle">
-        <input type="checkbox" checked={videos} onChange={(e) => setVideos(e.target.checked)} />
-        <span>Show Scout videos</span>
-      </label>
       {clarityEnabled && (
         <label className="toggle">
           <input type="checkbox" checked={recording} onChange={(e) => setRecording(e.target.checked)} />

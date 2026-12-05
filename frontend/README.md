@@ -9,7 +9,7 @@ npm test
 npm run build
 ```
 
-- `?videos=off` on any test link turns Scout's videos off for that visitor, for comparing versions. Profile has the same switch.
+- Badges (First review, Regular reviewer, Top reviewer) are the `BADGES` list in `src/lib/data.ts`. They replaced the Scout videos after Round 2 testing.
 - `node scripts/extend-sample.mjs` rebuilds the extra fictional sample data. It's only in this prototype, not the Go seed.
 - Dashboard tiles are the `TILES` list in `src/lib/data.ts`. They're a starting guess to validate.
 
@@ -68,8 +68,8 @@ Clarity stays off until `VITE_CLARITY_ID` is set. With no ID, the script never l
 **What it records:**
 
 - It starts only after the start screen, so the dietary choice there is never recorded. People can turn it off in Profile.
-- Tag: `videos` (on or off), to compare versions with `?videos=off`.
-- Events: `tile_<id>`, `meal_opened`, `safety_sheet_opened`, `call_tapped`, `photos_opened`, `restaurant_saved`, `review_posted`, `video_skipped`.
+- Tags: none right now. `tagSession()` is there for the next A/B comparison.
+- Events: `tile_<id>`, `meal_opened`, `safety_sheet_opened`, `call_tapped`, `photos_opened`, `restaurant_saved`, `meal_saved`, `review_posted`, `practice_opened`, `meal_removed`, `place_removed`, `review_removed`.
 - Never add a reviewer type to a tag or event.
 - Page addresses are recorded, and they include search text (`?q=`).
 

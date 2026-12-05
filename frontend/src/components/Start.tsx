@@ -7,16 +7,16 @@ import { useStore } from "../lib/store";
 // Restaurant staff can pick their option in Profile.
 const DINER_TYPES = REVIEWER_TYPES.filter((t) => t.value !== "restaurant");
 
-// The first screen, right after the intro video. There's no real login yet: the
+// The first screen a new visitor sees. There's no real login yet: the
 // choice stays in this browser. It's health-related, so it's masked in Clarity.
-export function Start({ ready }: { ready: boolean }) {
+export function Start() {
   const { finishStart } = useStore();
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // Once the video is gone, keyboard and screen reader users start here.
+  // Keyboard and screen reader users start here.
   useEffect(() => {
-    if (ready) heading.current?.focus();
-  }, [ready]);
+    heading.current?.focus();
+  }, []);
 
   return (
     <main className="page start" data-clarity-mask="true">

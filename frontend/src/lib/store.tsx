@@ -2,8 +2,8 @@
 // places, new reviews, upvotes. It lives in the browser because there are no accounts yet,
 // and starts empty, which is what a real first-time user sees.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
-import { sampleReviews, type Review, type ReviewInput } from "./data";
-import { clarityEnabled, startClarity, stopClarity, tagSession } from "./clarity";
+import { reviewerKey, sampleReviews, type Review, type ReviewInput } from "./data";
+import { clarityEnabled, startClarity, stopClarity } from "./clarity";
 
 export type Theme = "auto" | "light" | "dark";
 
@@ -14,14 +14,12 @@ interface Saved {
   upvotedMeals: number[];
   myReviews: Review[];
   theme: Theme;
-  videos: boolean;
-  introSeen: boolean;
   started: boolean; // has seen the first-time start screen
   reviewerType: string | null; // Celiac, Strict GF...: filled in on their reviews
   recording: boolean; // allows Clarity, once it's turned on for the app
 }
 const EMPTY: Saved = {
-  citySlug: null, savedRestaurants: [], savedMeals: [], upvotedMeals: [], myReviews: [], theme: "auto", videos: true, introSeen: false,
+  citySlug: null, savedRestaurants: [], savedMeals: [], upvotedMeals: [], myReviews: [], theme: "auto",
   started: false, reviewerType: null, recording: true,
 };
 const KEY = "glutenscout-prototype";
@@ -51,26 +49,20 @@ interface Store extends Saved {
   addReview(mealId: number, input: ReviewInput): void;
   deleteReview(id: number): void;
   setTheme(theme: Theme): void;
-  setVideos(on: boolean): void;
-  markIntroSeen(): void;
   finishStart(reviewerType: string | null): void;
   setReviewerType(reviewerType: string | null): void;
   restart(): void;
   setRecording(on: boolean): void;
   reset(): void;
   reviewsFor(mealId: number): Review[];
+  reviewCountFor(review: Pick<Review, "author" | "reviewerType">): number;
 }
 const Ctx = createContext<Store | null>(null);
 
 const toggled = (list: number[], id: number) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<Saved>(() => {
-    const loaded = load();
-    // ?videos=off in a test link sets this visitor's version of the app.
-    const param = new URLSearchParams(window.location.search).get("videos");
-    return param === "off" || param === "on" ? { ...loaded, videos: param === "on" } : loaded;
-  });
+  const [state, setState] = useState<Saved>(load);
 
   useEffect(() => persist(state), [state]);
   useEffect(() => {
@@ -82,8 +74,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!state.started || !state.recording) return;
     startClarity();
-    tagSession("videos", state.videos ? "on" : "off");
-  }, [state.started, state.recording, state.videos]);
+  }, [state.started, state.recording]);
+
+  // How many reviews each diner has written, for the badges beside their names.
+  const reviewCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const r of [...sampleReviews, ...state.myReviews]) counts.set(reviewerKey(r), (counts.get(reviewerKey(r)) ?? 0) + 1);
+    return counts;
+  }, [state.myReviews]);
 
   const update = useCallback((change: (s: Saved) => Partial<Saved>) => {
     setState((s) => ({ ...s, ...change(s) }));
@@ -106,11 +104,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     // Only this visitor's own reviews can be deleted; sample reviews aren't in this list.
     deleteReview: (id) => update((s) => ({ myReviews: s.myReviews.filter((r) => r.id !== id) })),
     setTheme: (theme) => update(() => ({ theme })),
-    setVideos: (videos) => update(() => ({ videos })),
-    markIntroSeen: () => update(() => ({ introSeen: true })),
     finishStart: (reviewerType) => update(() => ({ started: true, reviewerType })),
     setReviewerType: (reviewerType) => update(() => ({ reviewerType })),
-    restart: () => update(() => ({ introSeen: false, started: false })),
+    restart: () => update(() => ({ started: false })),
     setRecording: (recording) => {
       update(() => ({ recording }));
       if (!recording && clarityEnabled) {
@@ -124,7 +120,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     reviewsFor: (mealId) => [...sampleReviews, ...state.myReviews]
       .filter((r) => r.mealId === mealId)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-  }), [state, update]);
+    reviewCountFor: (review) => reviewCounts.get(reviewerKey(review)) ?? 0,
+  }), [state, update, reviewCounts]);
 
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
