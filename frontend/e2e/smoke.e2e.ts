@@ -78,3 +78,30 @@ test("posting a first review earns a badge that stays visible", async ({ page })
   await page.getByRole("navigation").getByText("Profile").click();
   await expect(page.getByText("Write 2 more reviews")).toBeVisible();
 });
+
+// A tiny red PNG, standing in for a phone photo.
+const PHOTO = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==", "base64");
+
+test("a review photo shows on the meal, survives a reload and goes when the review is deleted", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Celiac" }).click();
+  await page.goto("/meals/1");
+  await page.getByRole("button", { name: "Add a photo" }).click();
+  const form = page.getByRole("dialog");
+  await form.locator('input[type="file"]').setInputFiles({ name: "meal.png", mimeType: "image/png", buffer: PHOTO });
+  await expect(form.getByAltText("The photo you picked")).toBeVisible();
+  await form.getByText("5 stars").click();
+  await form.getByLabel("Your review").fill("Here's what it looked like.");
+  await form.getByRole("button", { name: "Post review" }).click();
+
+  await expect(page.getByAltText(/^Your photo of /)).toBeVisible();
+  await expect(page.getByAltText("Photo from Anonymous's review")).toBeVisible();
+  await page.reload();
+  await expect(page.getByAltText(/^Your photo of /)).toBeVisible();
+
+  await page.getByRole("navigation").getByText("My Meals").click();
+  await page.getByRole("button", { name: /Delete review/ }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Yes, delete" }).click();
+  await page.goto("/meals/1");
+  await expect(page.getByAltText(/^Example image of /)).toBeVisible();
+});

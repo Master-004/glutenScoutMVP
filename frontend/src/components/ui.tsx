@@ -2,6 +2,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { reviewerBadge, reviewerLabel, shortDate, summarize, thumb, type Evidence, type Meal, type Restaurant, type RatingSummary, type Review } from "../lib/data";
+import { usePhotoUrl } from "../lib/photos";
 import { useStore } from "../lib/store";
 
 const svg = (children: ReactNode, size = 20) => (
@@ -142,6 +143,14 @@ export function BadgeChip({ label, locked = false }: { label: string; locked?: b
   return <span className={`badge-chip${locked ? " is-locked" : ""}`}><span aria-hidden="true">{locked ? "○" : "★"}</span> {label}</span>;
 }
 
+// A photo from one of this diner's own reviews. Nothing shows while it loads,
+// or if this browser no longer has it.
+export function ReviewPhoto({ review }: { review: Review }) {
+  const url = usePhotoUrl(review.hasPhoto ? review.id : undefined);
+  if (!url) return null;
+  return <img className="review-photo" src={url} alt={`Photo from ${review.author}'s review`} />;
+}
+
 export function ReviewItem({ review }: { review: Review }) {
   const tag = reviewerLabel(review.reviewerType);
   const badge = reviewerBadge(useStore().reviewCountFor(review));
@@ -155,6 +164,7 @@ export function ReviewItem({ review }: { review: Review }) {
           <time dateTime={review.createdAt}>{shortDate(review.createdAt, true)}</time>
         </p>
         <p className="review-body">{review.body}</p>
+        <ReviewPhoto review={review} />
       </div>
     </li>
   );
