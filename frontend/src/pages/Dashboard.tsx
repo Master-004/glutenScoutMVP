@@ -2,8 +2,8 @@ import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CityPicker } from "../components/CityPicker";
 import { RestaurantRow } from "../components/RestaurantRow";
-import { BadgeChip } from "../components/ui";
-import { cities, earnedBadges, getRestaurant, search, TILES, type Tile } from "../lib/data";
+import { BadgeChip, MealRow } from "../components/ui";
+import { cities, earnedBadges, getRestaurant, MEAL_CATEGORIES, sampleReviews, search, TILES, topMeals, type City, type MealCategory, type Tile } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
 
@@ -57,6 +57,8 @@ export function Dashboard() {
         </ul>
       </section>
 
+      {city && <TopRated city={city} />}
+
       <section aria-labelledby="saved-heading">
         <h2 id="saved-heading" className="section-header">Your trusted places</h2>
         {saved.length ? (
@@ -74,5 +76,43 @@ export function Dashboard() {
         )}
       </section>
     </>
+  );
+}
+
+// The best-rated gluten-free meals in the city, one kind of food at a time.
+function TopRated({ city }: { city: City }) {
+  const { myReviews, reviewsFor } = useStore();
+  const [category, setCategory] = useState<MealCategory>("entree");
+  const top = topMeals(city.id, category, [...sampleReviews, ...myReviews]);
+  const label = MEAL_CATEGORIES.find((c) => c.id === category)!.label;
+
+  function choose(id: MealCategory) {
+    trackEvent(`top_${id}`);
+    setCategory(id);
+  }
+
+  return (
+    <section aria-labelledby="top-heading">
+      <h2 id="top-heading" className="section-header">Top-rated in {city.name}</h2>
+      <div className="filter-chips" role="group" aria-label="Kind of food">
+        {MEAL_CATEGORIES.map((c) => (
+          <button key={c.id} type="button" className="filter-chip" aria-pressed={c.id === category} onClick={() => choose(c.id)}>
+            {c.label}
+          </button>
+        ))}
+      </div>
+      {top.length ? (
+        <ol className="meal-list" aria-label={`Top-rated ${label.toLowerCase()}`}>
+          {top.map((t) => (
+            <li key={t.meal.id}>
+              <MealRow meal={t.meal} foodReviews={reviewsFor(t.meal.id)} restaurantName={t.restaurant.name} />
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="empty">Nobody has rated {label.toLowerCase()} in {city.name} yet.</p>
+      )}
+      <p className="meta top-note">Gluten-free meals ranked by diner ratings. A meal with more ratings counts for more than one lucky review.</p>
+    </section>
   );
 }

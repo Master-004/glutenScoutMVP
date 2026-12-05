@@ -222,6 +222,41 @@ export function summarize(reviews: Review[]): RatingSummary {
   return { average: rated.length ? total / rated.length : 0, ratingCount: rated.length, reviewCount: reviews.length };
 }
 
+// Top-rated meals on the Dashboard, by kind of food. Testers asked to see the
+// best meals without opening restaurant after restaurant.
+export const MEAL_CATEGORIES = [
+  { id: "entree", label: "Mains" },
+  { id: "grain", label: "Pizza, pasta & bowls" },
+  { id: "salad", label: "Salads" },
+  { id: "dessert", label: "Desserts" },
+] as const;
+export type MealCategory = (typeof MEAL_CATEGORIES)[number]["id"];
+export interface TopMeal { meal: Meal; restaurant: Restaurant; summary: RatingSummary; score: number }
+
+// Ratings are pulled toward a middling 3.5 as if every meal started with two
+// such ratings, so one 5-star review can't outrank a meal many diners rate 4.8.
+const PRIOR_RATING = 3.5;
+const PRIOR_COUNT = 2;
+// Below this average a meal isn't "top-rated", however few others there are.
+const TOP_MIN_AVERAGE = 3.5;
+
+// Only meals listed as gluten-free: a "top" list shouldn't lead with a meal
+// that has a cross-contact warning. Meals nobody has rated, or diners rate
+// poorly, are left out.
+export function topMeals(cityId: number, category: MealCategory, reviews: Review[], limit = 3): TopMeal[] {
+  const out: TopMeal[] = [];
+  for (const meal of meals) {
+    if (meal.foodType !== category || meal.gfStatus !== "gf") continue;
+    const restaurant = getRestaurant(meal.restaurantId);
+    if (!restaurant || restaurant.cityId !== cityId) continue;
+    const summary = summarize(reviews.filter((r) => r.mealId === meal.id));
+    if (!summary.ratingCount || summary.average < TOP_MIN_AVERAGE) continue;
+    const score = (summary.average * summary.ratingCount + PRIOR_RATING * PRIOR_COUNT) / (summary.ratingCount + PRIOR_COUNT);
+    out.push({ meal, restaurant, summary, score });
+  }
+  return out.sort((a, b) => b.score - a.score || a.meal.name.localeCompare(b.meal.name)).slice(0, limit);
+}
+
 export interface ReviewInput { author: string; reviewerType: string; rating: number; body: string; photo?: Blob }
 export type ReviewErrors = Partial<Record<"reviewerType" | "rating" | "body", string>>;
 
