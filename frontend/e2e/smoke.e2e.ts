@@ -22,7 +22,10 @@ test("a new visitor can find a restaurant and check kitchen safety", async ({ pa
   await page.getByRole("button", { name: /Check kitchen safety/ }).click();
   const sheet = page.getByRole("dialog");
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByText("Call restaurant")).toBeVisible();
+  // Each practice opens to show who reported it.
+  await sheet.locator(".practice-item summary").first().click();
+  await expect(sheet.locator(".evidence-entry").first()).toBeVisible();
+  await expect(sheet.getByRole("link", { name: /^Call / })).toBeVisible();
   await sheet.getByRole("button", { name: "OK" }).click();
   await expect(sheet).toBeHidden();
 

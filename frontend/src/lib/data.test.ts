@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, validateReview, type Review } from "./data";
+import { age, evidenceFor, evidenceSummary, sortedPrecautions, cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, validateReview, type Review } from "./data";
 
 const PROVO = 1;
 const names = (r: ReturnType<typeof search>) => r.map((x) => x.restaurant.name);
@@ -16,6 +16,44 @@ describe("safetyStatus", () => {
       const st = safetyStatus(id);
       expect(`${st.label} ${st.summary}`).not.toMatch(/\bsafe\b/i);
     }
+  });
+});
+
+describe("safety evidence", () => {
+  const all = restaurants.flatMap((r) => sortedPrecautions(r.id).map((p) => ({ r, p, items: evidenceFor(r.id, p.label) })));
+  it("backs every practice's status with matching evidence", () => {
+    for (const { r, p, items } of all) {
+      const kinds = items.map((i) => i.kind);
+      const where = `${r.name}: ${p.label}`;
+      if (p.status === "confirmed") expect(kinds.includes("saw") && !kinds.includes("saw_otherwise"), where).toBe(true);
+      if (p.status === "conflict") expect(kinds, where).toContain("saw_otherwise");
+      if (p.status === "unverified") expect(kinds, where).not.toContain("saw");
+    }
+  });
+  it("explains every disagreement in words", () => {
+    for (const { p, items } of all) if (p.status === "conflict") expect(items.find((i) => i.kind === "saw_otherwise")?.note).toBeTruthy();
+  });
+  it("puts disagreements first, then unconfirmed, then confirmed", () => {
+    expect(sortedPrecautions(1).map((p) => p.status)[0]).toBe("conflict");
+    for (const r of restaurants) {
+      const order = sortedPrecautions(r.id).map((p) => ["conflict", "unverified", "confirmed"].indexOf(p.status));
+      expect(order).toEqual([...order].sort((a, b) => a - b));
+    }
+  });
+  it("summarizes how a practice is known, never as safe", () => {
+    expect(evidenceSummary([])).toBe("No reports yet");
+    const base = { restaurantId: 1, practice: "x", author: "a", reviewerType: "celiac", date: "2026-09-01" };
+    expect(evidenceSummary([{ ...base, kind: "told" }])).toBe("Only staff have said so");
+    expect(evidenceSummary([{ ...base, kind: "saw" }, { ...base, kind: "saw" }, { ...base, kind: "saw_otherwise" }, { ...base, kind: "told" }]))
+      .toBe("1 saw something different · 2 diners saw it · 1 told by staff");
+    for (const { items } of all) expect(evidenceSummary(items)).not.toMatch(/\bsafe\b/i);
+  });
+  it("gives dates an age people don't have to work out", () => {
+    const today = new Date("2026-12-04T12:00:00Z");
+    expect(age("2026-12-04", today)).toBe("today");
+    expect(age("2026-11-20", today)).toBe("14 days ago");
+    expect(age("2026-09-04", today)).toBe("2 months ago");
+    expect(age("2025-11-01", today)).toBe("1 year ago");
   });
 });
 

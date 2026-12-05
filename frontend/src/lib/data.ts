@@ -23,6 +23,13 @@ export interface SafetyProfile {
   restaurantId: number; verifiedOn: string; answersUpdatedOn: string | null; conflictNote: string;
 }
 export interface Precaution { restaurantId: number; label: string; status: Evidence }
+// One piece of evidence about one practice. How it's known matters more than
+// how many: a diner who watched it beats staff saying so, so they're never mixed.
+export type EvidenceKind = "saw" | "told" | "saw_otherwise";
+export interface EvidenceItem {
+  restaurantId: number; practice: string; kind: EvidenceKind;
+  author: string; reviewerType: string; date: string; note?: string;
+}
 // Food photos aren't here: those belong to meals, because they come from diners.
 export interface Photo { restaurantId: number; kind: "restaurant" | "prep" | "menu"; url: string; alt: string; addedOn?: string }
 
@@ -33,6 +40,7 @@ export const sampleReviews = sample.reviews as Review[];
 const safetyProfiles = sample.safetyProfiles as SafetyProfile[];
 const precautions = sample.precautions as Precaution[];
 const photos = sample.photos as Photo[];
+const evidence = sample.evidence as EvidenceItem[];
 
 export const getRestaurant = (id: number) => restaurants.find((r) => r.id === id);
 export const getMeal = (id: number) => meals.find((m) => m.id === id);
@@ -40,6 +48,37 @@ export const mealsFor = (restaurantId: number) => meals.filter((m) => m.restaura
 export const safetyFor = (restaurantId: number) => safetyProfiles.find((s) => s.restaurantId === restaurantId);
 export const precautionsFor = (restaurantId: number) => precautions.filter((p) => p.restaurantId === restaurantId);
 export const photosFor = (restaurantId: number) => photos.filter((p) => p.restaurantId === restaurantId);
+// Newest first, so the latest word on a practice is on top.
+export const evidenceFor = (restaurantId: number, practice: string) =>
+  evidence.filter((e) => e.restaurantId === restaurantId && e.practice === practice).sort((a, b) => b.date.localeCompare(a.date));
+
+// Practices most likely to change someone's mind come first.
+const LEVEL_ORDER: Record<Evidence, number> = { conflict: 0, unverified: 1, confirmed: 2 };
+export const sortedPrecautions = (restaurantId: number) =>
+  [...precautionsFor(restaurantId)].sort((a, b) => LEVEL_ORDER[a.status] - LEVEL_ORDER[b.status]);
+
+// The one line under each practice, e.g. "3 diners saw it · 1 saw something different".
+export function evidenceSummary(items: EvidenceItem[]): string {
+  const saw = items.filter((e) => e.kind === "saw").length;
+  const otherwise = items.filter((e) => e.kind === "saw_otherwise").length;
+  const told = items.filter((e) => e.kind === "told").length;
+  const parts: string[] = [];
+  if (otherwise) parts.push(`${otherwise} saw something different`);
+  if (saw) parts.push(`${saw} ${saw === 1 ? "diner" : "diners"} saw it`);
+  if (told) parts.push(saw || otherwise ? `${told} told by staff` : "Only staff have said so");
+  return parts.join(" · ") || "No reports yet";
+}
+
+// "3 months ago": the age is what people weigh, so they don't do the math.
+export function age(iso: string, today = new Date()): string {
+  const days = Math.max(0, Math.floor((today.getTime() - new Date(iso).getTime()) / 86_400_000));
+  if (days < 1) return "today";
+  if (days < 31) return days === 1 ? "1 day ago" : `${days} days ago`;
+  const months = Math.floor(days / 30.4);
+  if (months < 12) return months === 1 ? "1 month ago" : `${months} months ago`;
+  const years = Math.floor(months / 12);
+  return years === 1 ? "1 year ago" : `${years} years ago`;
+}
 // Every .jpg photo has a small copy in a thumbs/ folder beside it, for lists and cards.
 export const thumb = (src: string) => (src.endsWith(".jpg") ? src.replace(/\/([^/]+)$/, "/thumbs/$1") : src);
 
