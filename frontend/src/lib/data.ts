@@ -39,6 +39,8 @@ export const mealsFor = (restaurantId: number) => meals.filter((m) => m.restaura
 export const safetyFor = (restaurantId: number) => safetyProfiles.find((s) => s.restaurantId === restaurantId);
 export const precautionsFor = (restaurantId: number) => precautions.filter((p) => p.restaurantId === restaurantId);
 export const photosFor = (restaurantId: number) => photos.filter((p) => p.restaurantId === restaurantId);
+// Every .jpg photo has a small copy in a thumbs/ folder beside it, for lists and cards.
+export const thumb = (src: string) => (src.endsWith(".jpg") ? src.replace(/\/([^/]+)$/, "/thumbs/$1") : src);
 
 export const REVIEWER_TYPES = [
   { value: "celiac", label: "Celiac" },

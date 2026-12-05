@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
 import { SafetyButton, SafetySheet } from "../components/SafetySheet";
 import { GroupsLabel, Img, MealRow, Rating, Sheet, useRestaurantSummary } from "../components/ui";
-import { getRestaurant, mealsFor, photosFor, shortDate, type Meal, type Restaurant as R } from "../lib/data";
+import { getRestaurant, mealsFor, photosFor, shortDate, thumb, type Meal, type Restaurant as R } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
 import { NotFound } from "./NotFound";
@@ -38,14 +38,14 @@ function PhotoSheet({ restaurant, open, onClose }: { restaurant: R; open: boolea
           return (
             <li key={g.kind}>
               <h3 className="photo-label">{g.label}</h3>
-              {photo ? <Img src={photo.url} alt={photo.alt} /> : <div className="photo-missing">No photo yet</div>}
+              {photo ? <Img src={thumb(photo.url)} alt={photo.alt} /> : <div className="photo-missing">No photo yet</div>}
               {/* Menus change, so a menu photo always says how old it is. */}
               {photo?.addedOn && <p className="photo-date">Added {shortDate(photo.addedOn)}</p>}
             </li>
           );
         })}
       </ul>
-      <p className="meta">Illustrations for now. Real photos are coming.</p>
+      <p className="meta">Example images for now, not real photos of this restaurant.</p>
       <button type="button" className="button-secondary" onClick={() => setComingSoon(true)}>Add a photo</button>
       {comingSoon && <p role="status" className="meta">Coming soon: you'll be able to add photos of the restaurant, prep areas and menus.</p>}
     </Sheet>
@@ -86,7 +86,7 @@ export function Restaurant() {
       <BackLink fallback="/search" />
       <section className="identity">
         <button type="button" className="identity-photo-button" onClick={() => { trackEvent("photos_opened"); setSheet("photos"); }} aria-label={`See photos of ${restaurant.name}`}>
-          <Img className="identity-photo" src={photo?.url ?? ""} alt="" />
+          <Img className="identity-photo" src={thumb(photo?.url ?? "")} alt="" />
           <span className="identity-photo-label">Photos</span>
         </button>
         <div className="identity-main">

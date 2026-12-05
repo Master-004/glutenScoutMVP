@@ -95,10 +95,10 @@ export function Meal() {
   return (
     <>
       <BackLink fallback={`/restaurants/${restaurant.id}`} />
-      <Img className="meal-hero" src={meal.photo} alt={`Illustration of ${meal.name}`} />
+      <Img className="meal-hero" src={meal.photo} alt={`Example image of ${meal.name}`} />
       {/* Meal photos come from diners, so this is where they'd add one. */}
       <div className="meal-photo-note">
-        <p className="meta">Illustration for now. Photos from diners are coming.</p>
+        <p className="meta">Example image, not a diner's photo. Photos from diners are coming.</p>
         <button type="button" className="button-secondary" onClick={() => setPhotoNote(true)}>Add a photo</button>
       </div>
       {photoNote && <p role="status" className="meta">Coming soon: you'll be able to add your photo of this meal.</p>}
