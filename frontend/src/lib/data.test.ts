@@ -150,7 +150,7 @@ describe("sample data", () => {
   it("has a photo file, and a thumbnail for every .jpg, behind each image in the data", () => {
     const urls = [...meals.map((m) => m.photo), ...restaurants.flatMap((r) => photosFor(r.id).map((p) => p.url))];
     const files = new Set(Object.keys(import.meta.glob("/public/images/**/*.{jpg,svg}")).map((f) => f.replace("/public", "")));
-    const missing = urls.flatMap((u) => (u.endsWith(".jpg") ? [u, thumb(u)] : [u])).filter((u) => !files.has(u));
+    const missing = [...urls.flatMap((u) => (u.endsWith(".jpg") ? [u, thumb(u)] : [u])), ...TILES.map((t) => t.image)].filter((u) => !files.has(u));
     expect(missing).toEqual([]);
   });
   it("keeps every safety state for testers to run into", () => {

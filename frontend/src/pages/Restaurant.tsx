@@ -1,25 +1,11 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams, useLocation } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { SafetyButton, SafetySheet } from "../components/SafetySheet";
-import { GroupsLabel, Img, MealRow, Rating, Sheet, useRestaurantSummary } from "../components/ui";
+import { GroupsLabel, Icons, Img, MealRow, Rating, ScreenHeader, Sheet, useRestaurantSummary } from "../components/ui";
 import { getRestaurant, mealsFor, photosFor, shortDate, thumb, type Meal, type Restaurant as R } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
 import { NotFound } from "./NotFound";
-
-export function BackLink({ fallback }: { fallback: string }) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  // "default" means this is the first page of the visit, so there's no Back.
-  return (
-    <button
-      type="button" className="back-link"
-      onClick={() => (location.key === "default" ? navigate(fallback) : navigate(-1))}
-    >
-      ← Back
-    </button>
-  );
-}
 
 const PHOTO_GROUPS = [
   { kind: "restaurant", label: "Restaurant" },
@@ -80,31 +66,39 @@ export function Restaurant() {
   const photo = photosFor(restaurant.id).find((p) => p.kind === "restaurant");
   const saved = savedRestaurants.includes(restaurant.id);
 
+  function openPhotos() {
+    trackEvent("photos_opened");
+    setSheet("photos");
+  }
+
   return (
     <>
-      <BackLink fallback="/search" />
-      <section className="identity">
-        <button type="button" className="identity-photo-button" onClick={() => { trackEvent("photos_opened"); setSheet("photos"); }} aria-label={`See photos of ${restaurant.name}`}>
-          <Img className="identity-photo" src={thumb(photo?.url ?? "")} alt="" />
-          <span className="identity-photo-label">Photos</span>
-        </button>
-        <div className="identity-main">
-          <h1 className="identity-title">{restaurant.name}</h1>
-          <Rating summary={summary} />
-          <p className="meta">{restaurant.cuisine} · {restaurant.address}</p>
-          <GroupsLabel restaurant={restaurant} />
-          <button type="button" className="save-button" aria-pressed={saved} onClick={() => { if (!saved) trackEvent("restaurant_saved"); toggleSaved(restaurant.id); }}>
-            {saved ? "Saved" : "Save"}
+      <ScreenHeader title={restaurant.name} fallback="/search" />
+      <button type="button" className="hero hero-button" onClick={openPhotos} aria-label={`See photos of ${restaurant.name}`}>
+        <Img className="hero-img" src={photo?.url ?? ""} alt="" />
+        <span className="hero-pill">{Icons.camera}Photos</span>
+      </button>
+      <section className="detail-head">
+        <h1 className="identity-title">{restaurant.name}</h1>
+        <Rating summary={summary} />
+        <p className="meta">{restaurant.cuisine} · {restaurant.address}</p>
+        <GroupsLabel restaurant={restaurant} />
+        <div className="action-row">
+          <button type="button" className="action-button" aria-pressed={saved} onClick={() => { if (!saved) trackEvent("restaurant_saved"); toggleSaved(restaurant.id); }}>
+            {saved ? Icons.saved : Icons.save}{saved ? "Saved" : "Save"}
           </button>
+          <button type="button" className="action-button" onClick={openPhotos}>{Icons.camera}Photos</button>
         </div>
+        {summary.reviewCount === 0 && <p className="empty-note">No reviews yet. Be the first to review a meal here.</p>}
       </section>
-      {summary.reviewCount === 0 && <p className="empty-note">No reviews yet. Be the first to review a meal here.</p>}
 
-      <SafetyButton restaurantId={restaurant.id} onClick={() => { trackEvent("safety_sheet_opened"); setSheet("safety"); }} />
+      <section className="block" aria-label="Kitchen safety">
+        <SafetyButton restaurantId={restaurant.id} onClick={() => { trackEvent("safety_sheet_opened"); setSheet("safety"); }} />
+      </section>
       <SafetySheet restaurant={restaurant} open={sheet === "safety"} onClose={() => setSheet(null)} />
       <PhotoSheet restaurant={restaurant} open={sheet === "photos"} onClose={() => setSheet(null)} />
 
-      <section aria-labelledby="gf-heading">
+      <section className="block" aria-labelledby="gf-heading">
         <h2 id="gf-heading" className="section-header">{food ? `Gluten-free ${NOUNS[food] ?? food}` : "Gluten-free options"}</h2>
         {food && (
           <p className="meta filter-note">
@@ -115,7 +109,7 @@ export function Restaurant() {
       </section>
 
       {cross.length > 0 && (
-        <section aria-labelledby="cross-heading">
+        <section className="block" aria-labelledby="cross-heading">
           <h2 id="cross-heading" className="section-header">Cross-contact risk</h2>
           <p className="meta">Made without gluten ingredients, but prepared with shared equipment. Ask before ordering.</p>
           <MealList meals={cross} />

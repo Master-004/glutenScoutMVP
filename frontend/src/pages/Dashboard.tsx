@@ -51,7 +51,10 @@ export function Dashboard() {
         <ul className={`tile-grid${city ? "" : " tile-grid-waiting"}`}>
           {TILES.map((tile) => (
             <li key={tile.id}>
-              <button type="button" className="tile" onClick={() => openTile(tile)}>{tile.label}</button>
+              <button type="button" className="tile" onClick={() => openTile(tile)}>
+                <img className="tile-img" src={tile.image} alt="" loading="lazy" />
+                <span className="tile-label">{tile.label}</span>
+              </button>
             </li>
           ))}
         </ul>

@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { EditReviewSheet } from "../components/ReviewForm";
 import { RestaurantRow } from "../components/RestaurantRow";
-import { Confirm, MealRow, ReviewPhoto, Stars } from "../components/ui";
-import { getMeal, getRestaurant, search, shortDate, type Review } from "../lib/data";
+import { Confirm, Icons, Img, Rating, ReviewPhoto, Stars } from "../components/ui";
+import { getMeal, getRestaurant, search, shortDate, summarize, thumb, type Review } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { useStore } from "../lib/store";
 
@@ -21,6 +22,8 @@ export function MyMeals() {
   const { savedMeals, savedRestaurants, myReviews, toggleSavedMeal, toggleSaved, deleteReview, reviewsFor } = useStore();
   const [pending, setPending] = useState<Pending | null>(null);
   const [removed, setRemoved] = useState<Pending | null>(null);
+  const [editing, setEditing] = useState<Review | null>(null);
+  const [edited, setEdited] = useState(false);
 
   const meals = savedMeals.map(getMeal).filter((m) => m !== undefined);
   const places = savedRestaurants.map(getRestaurant).filter((r) => r !== undefined);
@@ -33,6 +36,7 @@ export function MyMeals() {
     if (pending.kind === "review") deleteReview(pending.id);
     trackEvent(`${pending.kind}_removed`);
     setRemoved(pending);
+    setEdited(false);
     setPending(null);
   }
   function undo() {
@@ -44,6 +48,7 @@ export function MyMeals() {
   return (
     <>
       <h1 className="page-title">My Meals</h1>
+      {edited && <p className="form-success" role="status">✓ Your changes were saved.</p>}
       {removed && (
         <p className="form-success" role="status">
           {removed.kind === "review" ? "Review deleted." : `Removed ${removed.name}.`}
@@ -54,10 +59,15 @@ export function MyMeals() {
       <section aria-labelledby="saved-meals-heading" className="my-section">
         <h2 id="saved-meals-heading" className="section-header">Saved meals ({meals.length})</h2>
         {meals.length ? (
-          <ul className="meal-list">
+          <ul className="meal-grid">
             {meals.map((m) => (
-              <li key={m.id} className="saved-item">
-                <MealRow meal={m} foodReviews={reviewsFor(m.id)} />
+              <li key={m.id} className="meal-card">
+                <Link to={`/meals/${m.id}`} className="meal-card-link">
+                  <Img className="meal-card-img" src={thumb(m.photo)} alt="" />
+                  <span className="meal-card-name">{m.name}</span>
+                  <span className="meta">{getRestaurant(m.restaurantId)?.name}</span>
+                  <Rating summary={summarize(reviewsFor(m.id))} />
+                </Link>
                 <button type="button" className="link-button remove-button" onClick={() => setPending({ kind: "meal", id: m.id, name: m.name })}>
                   Remove<span className="visually-hidden"> {m.name}</span>
                 </button>
@@ -97,7 +107,9 @@ export function MyMeals() {
         <h2 id="my-reviews-heading" className="section-header">My reviews ({reviews.length})</h2>
         {reviews.length ? (
           <ul className="my-review-list">
-            {reviews.map((r) => <MyReview key={r.id} review={r} onDelete={(name) => setPending({ kind: "review", id: r.id, name })} />)}
+            {reviews.map((r) => (
+              <MyReview key={r.id} review={r} onEdit={() => setEditing(r)} onDelete={(name) => setPending({ kind: "review", id: r.id, name })} />
+            ))}
           </ul>
         ) : (
           <div className="empty">
@@ -115,11 +127,12 @@ export function MyMeals() {
         onConfirm={confirmRemove}
         onCancel={() => setPending(null)}
       />
+      <EditReviewSheet review={editing} onClose={() => setEditing(null)} onSaved={() => { setRemoved(null); setEdited(true); }} />
     </>
   );
 }
 
-function MyReview({ review, onDelete }: { review: Review; onDelete(mealName: string): void }) {
+function MyReview({ review, onEdit, onDelete }: { review: Review; onEdit(): void; onDelete(mealName: string): void }) {
   const meal = getMeal(review.mealId);
   const restaurant = meal && getRestaurant(meal.restaurantId);
   const name = meal?.name ?? "this meal";
@@ -132,12 +145,18 @@ function MyReview({ review, onDelete }: { review: Review; onDelete(mealName: str
       <p className="review-sub">
         {review.rating > 0 && <Stars value={review.rating} label={`Food: ${review.rating} out of 5 stars`} />}
         <time dateTime={review.createdAt}>{shortDate(review.createdAt, true)}</time>
+        {review.editedAt && <span>· Edited</span>}
       </p>
       <p className="review-body">{review.body}</p>
       <ReviewPhoto review={review} />
-      <button type="button" className="link-button remove-button" onClick={() => onDelete(name)}>
-        Delete review<span className="visually-hidden"> of {name}</span>
-      </button>
+      <div className="my-review-actions">
+        <button type="button" className="text-action" onClick={onEdit}>
+          {Icons.pencil}Edit<span className="visually-hidden"> your review of {name}</span>
+        </button>
+        <button type="button" className="link-button remove-button" onClick={() => onDelete(name)}>
+          Delete review<span className="visually-hidden"> of {name}</span>
+        </button>
+      </div>
     </li>
   );
 }

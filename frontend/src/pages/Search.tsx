@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { CityPicker } from "../components/CityPicker";
 import { RestaurantRow } from "../components/RestaurantRow";
+import { Icons } from "../components/ui";
 import { cities, getTile, nextSearchParams, search, TILES } from "../lib/data";
 import { useStore } from "../lib/store";
 
@@ -22,8 +23,9 @@ export function Search() {
   return (
     <>
       <h1 className="page-title">Search</h1>
-      <div className="field">
+      <div className="field search-field">
         <label htmlFor="q" className="visually-hidden">Search restaurants, cuisines or meals</label>
+        {Icons.search20}
         <input
           id="q" type="search" value={query} onChange={(e) => change({ q: e.target.value })}
           placeholder="Restaurant, cuisine or meal" autoComplete="off"

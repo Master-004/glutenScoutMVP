@@ -19,6 +19,7 @@ export interface Review {
   id: number; mealId: number; author: string; body: string;
   reviewerType: string; rating: number; createdAt: string;
   hasPhoto?: boolean; // the photo itself is on this device, under the review's id
+  editedAt?: string; // set when the diner changes their own review
 }
 export interface SafetyProfile {
   restaurantId: number; verifiedOn: string; answersUpdatedOn: string | null; conflictNote: string;
@@ -150,14 +151,15 @@ export interface Tile {
   cuisines?: string[];
   foodType?: string;
   groups?: boolean;
+  image: string; // a photo that says the category at a glance; not a specific restaurant
 }
 export const TILES: Tile[] = [
-  { id: "american", label: "American", cuisines: ["American", "Burgers", "Steakhouse", "Barbecue", "Fried chicken", "Cafe"] },
-  { id: "italian", label: "Italian", cuisines: ["Italian", "Pizza"] },
-  { id: "mexican", label: "Mexican", cuisines: ["Mexican"] },
-  { id: "thai", label: "Thai", cuisines: ["Thai"] },
-  { id: "desserts", label: "Desserts", foodType: "dessert" },
-  { id: "groups", label: "Good for mixed groups", groups: true },
+  { id: "american", label: "American", cuisines: ["American", "Burgers", "Steakhouse", "Barbecue", "Fried chicken", "Cafe"], image: "/images/meals/thumbs/classic-smash-burger.jpg" },
+  { id: "italian", label: "Italian", cuisines: ["Italian", "Pizza"], image: "/images/meals/thumbs/gf-margherita-pizza.jpg" },
+  { id: "mexican", label: "Mexican", cuisines: ["Mexican"], image: "/images/meals/thumbs/carne-asada-tacos.jpg" },
+  { id: "thai", label: "Thai", cuisines: ["Thai"], image: "/images/meals/thumbs/pad-thai.jpg" },
+  { id: "desserts", label: "Desserts", foodType: "dessert", image: "/images/meals/thumbs/flourless-chocolate-cake.jpg" },
+  { id: "groups", label: "Good for mixed groups", groups: true, image: "/images/restaurants/thumbs/maple-and-sage-kitchen.jpg" },
 ];
 export const getTile = (id: string | null) => TILES.find((t) => t.id === id);
 
