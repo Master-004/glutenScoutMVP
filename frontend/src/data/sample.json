@@ -733,36 +733,6 @@
    "foodType": "entree"
   },
   {
-   "id": 42,
-   "restaurantId": 13,
-   "name": "Fried Chicken Sandwich",
-   "description": "Buttermilk fried chicken, pickles, and slaw on a brioche bun.",
-   "photo": "/images/meals/fried-chicken-sandwich.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wheat-flour breading and a wheat bun.",
-   "foodType": "grain"
-  },
-  {
-   "id": 43,
-   "restaurantId": 13,
-   "name": "Chicken Tenders",
-   "description": "Hand-breaded tenders with honey mustard.",
-   "photo": "/images/meals/chicken-tenders.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wheat-flour breading.",
-   "foodType": "entree"
-  },
-  {
-   "id": 44,
-   "restaurantId": 13,
-   "name": "Mac and Cheese",
-   "description": "Baked elbow macaroni with cheddar.",
-   "photo": "/images/meals/mac-and-cheese.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat pasta.",
-   "foodType": "grain"
-  },
-  {
    "id": 45,
    "restaurantId": 13,
    "name": "Seasoned Fries",
@@ -783,26 +753,6 @@
    "foodType": "salad"
   },
   {
-   "id": 47,
-   "restaurantId": 1,
-   "name": "Garlic Knots",
-   "description": "Knotted dough with garlic butter and parmesan.",
-   "photo": "/images/meals/garlic-knots.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with regular wheat dough.",
-   "foodType": "grain"
-  },
-  {
-   "id": 48,
-   "restaurantId": 3,
-   "name": "Crispy Egg Rolls",
-   "description": "Pork and cabbage egg rolls with sweet chili sauce.",
-   "photo": "/images/meals/crispy-egg-rolls.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wheat wrappers.",
-   "foodType": "entree"
-  },
-  {
    "id": 49,
    "restaurantId": 4,
    "name": "Chips and Salsa",
@@ -811,66 +761,6 @@
    "gfStatus": "cross_contact",
    "gfNote": "Corn chips, but fried in a fryer shared with flour items.",
    "foodType": "entree"
-  },
-  {
-   "id": 50,
-   "restaurantId": 4,
-   "name": "Flour Tortilla Quesadilla",
-   "description": "Melted cheese and chicken in a flour tortilla.",
-   "photo": "/images/meals/flour-tortilla-quesadilla.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Flour tortilla.",
-   "foodType": "grain"
-  },
-  {
-   "id": 51,
-   "restaurantId": 5,
-   "name": "Beer-Battered Onion Rings",
-   "description": "Thick-cut onion rings.",
-   "photo": "/images/meals/beer-battered-onion-rings.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Beer batter contains wheat and barley.",
-   "foodType": "entree"
-  },
-  {
-   "id": 52,
-   "restaurantId": 6,
-   "name": "Fettuccine Alfredo",
-   "description": "Fettuccine in a parmesan cream sauce.",
-   "photo": "/images/meals/fettuccine-alfredo.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Regular wheat pasta. Ask for GF penne instead.",
-   "foodType": "grain"
-  },
-  {
-   "id": 53,
-   "restaurantId": 6,
-   "name": "Garlic Bread",
-   "description": "Toasted Italian bread with garlic butter.",
-   "photo": "/images/meals/garlic-bread.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wheat bread.",
-   "foodType": "grain"
-  },
-  {
-   "id": 54,
-   "restaurantId": 9,
-   "name": "Onion Ring Tower",
-   "description": "Stacked beer-battered onion rings.",
-   "photo": "/images/meals/onion-ring-tower.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Beer batter; fried in a separate fryer from the fries.",
-   "foodType": "entree"
-  },
-  {
-   "id": 55,
-   "restaurantId": 11,
-   "name": "Cornbread",
-   "description": "Sweet skillet cornbread with honey butter.",
-   "photo": "/images/meals/cornbread.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour and cornmeal.",
-   "foodType": "grain"
   },
   {
    "id": 56,
@@ -883,16 +773,6 @@
    "foodType": "entree"
   },
   {
-   "id": 57,
-   "restaurantId": 12,
-   "name": "Garlic Naan",
-   "description": "Tandoor-baked flatbread with garlic.",
-   "photo": "/images/meals/garlic-naan.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wheat flour.",
-   "foodType": "grain"
-  },
-  {
    "id": 58,
    "restaurantId": 12,
    "name": "Vegetable Pakoras",
@@ -901,16 +781,6 @@
    "gfStatus": "cross_contact",
    "gfNote": "Chickpea-flour batter, but fried in shared oil.",
    "foodType": "entree"
-  },
-  {
-   "id": 59,
-   "restaurantId": 13,
-   "name": "Chocolate Chip Cookie",
-   "description": "Warm, chewy cookie baked in house.",
-   "photo": "/images/meals/chocolate-chip-cookie.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "dessert"
   },
   {
    "id": 60,
@@ -950,36 +820,6 @@
    "photo": "/images/meals/gf-margherita-pizza.jpg",
    "gfStatus": "cross_contact",
    "gfNote": "Baked in the shared oven.",
-   "foodType": "grain"
-  },
-  {
-   "id": 64,
-   "restaurantId": 14,
-   "name": "Fettuccine Alfredo",
-   "description": "Wheat fettuccine in a parmesan cream sauce.",
-   "photo": "/images/meals/fettuccine-alfredo.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat pasta.",
-   "foodType": "grain"
-  },
-  {
-   "id": 65,
-   "restaurantId": 14,
-   "name": "Garlic Breadsticks",
-   "description": "Warm, buttery and made in house.",
-   "photo": "/images/meals/garlic-breadsticks.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "grain"
-  },
-  {
-   "id": 66,
-   "restaurantId": 14,
-   "name": "Garlic Breadsticks",
-   "description": "Warm, buttery and made in house.",
-   "photo": "/images/meals/garlic-breadsticks.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
    "foodType": "grain"
   },
   {
@@ -1023,16 +863,6 @@
    "foodType": "salad"
   },
   {
-   "id": 71,
-   "restaurantId": 15,
-   "name": "Churros",
-   "description": "Cinnamon sugar with chocolate sauce.",
-   "photo": "/images/meals/churros.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "dessert"
-  },
-  {
    "id": 72,
    "restaurantId": 16,
    "name": "Green Curry with Chicken",
@@ -1073,26 +903,6 @@
    "foodType": "entree"
   },
   {
-   "id": 76,
-   "restaurantId": 16,
-   "name": "Crispy Spring Rolls",
-   "description": "Vegetable rolls with sweet chili sauce.",
-   "photo": "/images/meals/crispy-spring-rolls.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wrappers contain wheat.",
-   "foodType": "entree"
-  },
-  {
-   "id": 77,
-   "restaurantId": 16,
-   "name": "Beef with Oyster Sauce",
-   "description": "Stir-fried beef and broccoli.",
-   "photo": "/images/meals/beef-with-oyster-sauce.jpg",
-   "gfStatus": "contains",
-   "gfNote": "The sauce contains wheat.",
-   "foodType": "entree"
-  },
-  {
    "id": 78,
    "restaurantId": 17,
    "name": "Larb Gai Salad",
@@ -1120,26 +930,6 @@
    "photo": "/images/meals/crispy-basil-tofu.jpg",
    "gfStatus": "cross_contact",
    "gfNote": "Fried in shared oil.",
-   "foodType": "entree"
-  },
-  {
-   "id": 81,
-   "restaurantId": 17,
-   "name": "Crispy Spring Rolls",
-   "description": "Vegetable rolls with sweet chili sauce.",
-   "photo": "/images/meals/crispy-spring-rolls.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wrappers contain wheat.",
-   "foodType": "entree"
-  },
-  {
-   "id": 82,
-   "restaurantId": 17,
-   "name": "Beef with Oyster Sauce",
-   "description": "Stir-fried beef and broccoli.",
-   "photo": "/images/meals/beef-with-oyster-sauce.jpg",
-   "gfStatus": "contains",
-   "gfNote": "The sauce contains wheat.",
    "foodType": "entree"
   },
   {
@@ -1193,16 +983,6 @@
    "foodType": "grain"
   },
   {
-   "id": 88,
-   "restaurantId": 18,
-   "name": "Butter Croissant",
-   "description": "Flaky and laminated in house.",
-   "photo": "/images/meals/butter-croissant.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "grain"
-  },
-  {
    "id": 89,
    "restaurantId": 19,
    "name": "Chicken Tinga Bowl",
@@ -1243,16 +1023,6 @@
    "foodType": "entree"
   },
   {
-   "id": 93,
-   "restaurantId": 19,
-   "name": "Churros",
-   "description": "Cinnamon sugar with chocolate sauce.",
-   "photo": "/images/meals/churros.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "dessert"
-  },
-  {
    "id": 94,
    "restaurantId": 20,
    "name": "Pozole Rojo",
@@ -1281,36 +1051,6 @@
    "gfStatus": "cross_contact",
    "gfNote": "Fried in a fryer shared with flour items.",
    "foodType": "entree"
-  },
-  {
-   "id": 97,
-   "restaurantId": 20,
-   "name": "Flour Tortilla Burrito",
-   "description": "Carne asada, rice and beans in a flour tortilla.",
-   "photo": "/images/meals/flour-tortilla-burrito.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with a wheat tortilla.",
-   "foodType": "entree"
-  },
-  {
-   "id": 98,
-   "restaurantId": 20,
-   "name": "Churros",
-   "description": "Cinnamon sugar with chocolate sauce.",
-   "photo": "/images/meals/churros.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "dessert"
-  },
-  {
-   "id": 99,
-   "restaurantId": 20,
-   "name": "Churros",
-   "description": "Cinnamon sugar with chocolate sauce.",
-   "photo": "/images/meals/churros.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "dessert"
   },
   {
    "id": 100,
@@ -1363,16 +1103,6 @@
    "foodType": "entree"
   },
   {
-   "id": 105,
-   "restaurantId": 21,
-   "name": "Garlic Breadsticks",
-   "description": "Warm, buttery and made in house.",
-   "photo": "/images/meals/garlic-breadsticks.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "grain"
-  },
-  {
    "id": 106,
    "restaurantId": 22,
    "name": "Green Curry with Chicken",
@@ -1413,26 +1143,6 @@
    "foodType": "entree"
   },
   {
-   "id": 110,
-   "restaurantId": 22,
-   "name": "Crispy Spring Rolls",
-   "description": "Vegetable rolls with sweet chili sauce.",
-   "photo": "/images/meals/crispy-spring-rolls.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wrappers contain wheat.",
-   "foodType": "entree"
-  },
-  {
-   "id": 111,
-   "restaurantId": 22,
-   "name": "Beef with Oyster Sauce",
-   "description": "Stir-fried beef and broccoli.",
-   "photo": "/images/meals/beef-with-oyster-sauce.jpg",
-   "gfStatus": "contains",
-   "gfNote": "The sauce contains wheat.",
-   "foodType": "entree"
-  },
-  {
    "id": 112,
    "restaurantId": 23,
    "name": "Rice Noodle Stir-Fry",
@@ -1460,26 +1170,6 @@
    "photo": "/images/meals/salt-and-pepper-shrimp.jpg",
    "gfStatus": "cross_contact",
    "gfNote": "Fried in shared oil.",
-   "foodType": "entree"
-  },
-  {
-   "id": 115,
-   "restaurantId": 23,
-   "name": "Pork Potstickers",
-   "description": "Pan-fried dumplings.",
-   "photo": "/images/meals/pork-potstickers.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wrappers contain wheat.",
-   "foodType": "entree"
-  },
-  {
-   "id": 116,
-   "restaurantId": 23,
-   "name": "Kung Pao Chicken",
-   "description": "Peanuts, chiles and soy sauce.",
-   "photo": "/images/meals/kung-pao-chicken.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with regular soy sauce.",
    "foodType": "entree"
   },
   {
@@ -1543,16 +1233,6 @@
    "foodType": "entree"
   },
   {
-   "id": 123,
-   "restaurantId": 24,
-   "name": "Patty Melt",
-   "description": "Beef and onions on griddled rye.",
-   "photo": "/images/meals/patty-melt.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Served on rye bread.",
-   "foodType": "entree"
-  },
-  {
    "id": 124,
    "restaurantId": 25,
    "name": "Risotto alla Milanese",
@@ -1603,16 +1283,6 @@
    "foodType": "grain"
   },
   {
-   "id": 129,
-   "restaurantId": 25,
-   "name": "Garlic Breadsticks",
-   "description": "Warm, buttery and made in house.",
-   "photo": "/images/meals/garlic-breadsticks.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "grain"
-  },
-  {
    "id": 130,
    "restaurantId": 26,
    "name": "Caprese Salad",
@@ -1640,36 +1310,6 @@
    "photo": "/images/meals/gf-margherita-pizza.jpg",
    "gfStatus": "cross_contact",
    "gfNote": "Baked in the shared oven.",
-   "foodType": "grain"
-  },
-  {
-   "id": 133,
-   "restaurantId": 26,
-   "name": "Fettuccine Alfredo",
-   "description": "Wheat fettuccine in a parmesan cream sauce.",
-   "photo": "/images/meals/fettuccine-alfredo.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat pasta.",
-   "foodType": "grain"
-  },
-  {
-   "id": 134,
-   "restaurantId": 26,
-   "name": "Garlic Breadsticks",
-   "description": "Warm, buttery and made in house.",
-   "photo": "/images/meals/garlic-breadsticks.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "grain"
-  },
-  {
-   "id": 135,
-   "restaurantId": 26,
-   "name": "Garlic Breadsticks",
-   "description": "Warm, buttery and made in house.",
-   "photo": "/images/meals/garlic-breadsticks.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
    "foodType": "grain"
   },
   {
@@ -1713,16 +1353,6 @@
    "foodType": "salad"
   },
   {
-   "id": 140,
-   "restaurantId": 27,
-   "name": "Churros",
-   "description": "Cinnamon sugar with chocolate sauce.",
-   "photo": "/images/meals/churros.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
-   "foodType": "dessert"
-  },
-  {
    "id": 141,
    "restaurantId": 28,
    "name": "Green Curry with Chicken",
@@ -1763,26 +1393,6 @@
    "foodType": "entree"
   },
   {
-   "id": 145,
-   "restaurantId": 28,
-   "name": "Crispy Spring Rolls",
-   "description": "Vegetable rolls with sweet chili sauce.",
-   "photo": "/images/meals/crispy-spring-rolls.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wrappers contain wheat.",
-   "foodType": "entree"
-  },
-  {
-   "id": 146,
-   "restaurantId": 28,
-   "name": "Beef with Oyster Sauce",
-   "description": "Stir-fried beef and broccoli.",
-   "photo": "/images/meals/beef-with-oyster-sauce.jpg",
-   "gfStatus": "contains",
-   "gfNote": "The sauce contains wheat.",
-   "foodType": "entree"
-  },
-  {
    "id": 147,
    "restaurantId": 29,
    "name": "Larb Gai Salad",
@@ -1810,26 +1420,6 @@
    "photo": "/images/meals/crispy-basil-tofu.jpg",
    "gfStatus": "cross_contact",
    "gfNote": "Fried in shared oil.",
-   "foodType": "entree"
-  },
-  {
-   "id": 150,
-   "restaurantId": 29,
-   "name": "Crispy Spring Rolls",
-   "description": "Vegetable rolls with sweet chili sauce.",
-   "photo": "/images/meals/crispy-spring-rolls.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Wrappers contain wheat.",
-   "foodType": "entree"
-  },
-  {
-   "id": 151,
-   "restaurantId": 29,
-   "name": "Beef with Oyster Sauce",
-   "description": "Stir-fried beef and broccoli.",
-   "photo": "/images/meals/beef-with-oyster-sauce.jpg",
-   "gfStatus": "contains",
-   "gfNote": "The sauce contains wheat.",
    "foodType": "entree"
   },
   {
@@ -1880,16 +1470,6 @@
    "photo": "/images/meals/quinoa-breakfast-bowl.jpg",
    "gfStatus": "gf",
    "gfNote": "",
-   "foodType": "grain"
-  },
-  {
-   "id": 157,
-   "restaurantId": 30,
-   "name": "Butter Croissant",
-   "description": "Flaky and laminated in house.",
-   "photo": "/images/meals/butter-croissant.jpg",
-   "gfStatus": "contains",
-   "gfNote": "Made with wheat flour.",
    "foodType": "grain"
   }
  ],

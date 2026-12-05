@@ -77,7 +77,6 @@ export function Restaurant() {
   const meals = food ? all.filter((m) => m.foodType === food) : all;
   const gf = meals.filter((m) => m.gfStatus === "gf");
   const cross = meals.filter((m) => m.gfStatus === "cross_contact");
-  const contains = meals.filter((m) => m.gfStatus === "contains");
   const photo = photosFor(restaurant.id).find((p) => p.kind === "restaurant");
   const saved = savedRestaurants.includes(restaurant.id);
 
@@ -121,14 +120,6 @@ export function Restaurant() {
           <p className="meta">Made without gluten ingredients, but prepared with shared equipment. Ask before ordering.</p>
           <MealList meals={cross} />
         </section>
-      )}
-
-      {contains.length > 0 && (
-        // Folded, but still there for the non-GF people in the group.
-        <details className="contains-group">
-          <summary className="section-header">Contains gluten ({contains.length})</summary>
-          <MealList meals={contains} />
-        </details>
       )}
 
       {!food && all.length === 0 && <p className="empty"><Link to="/search">Back to search</Link></p>}
