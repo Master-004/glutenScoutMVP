@@ -2638,7 +2638,7 @@
    "restaurantId": 15,
    "verifiedOn": "2026-09-16",
    "answersUpdatedOn": "2026-09-16",
-   "conflictNote": "2 reports disagree about whether the tortilla chips share a fryer with flour items."
+   "conflictNote": "2 reports disagree about whether cooks change gloves after handling flour tortillas."
   },
   {
    "restaurantId": 16,
@@ -2743,7 +2743,7 @@
   },
   {
    "restaurantId": 1,
-   "label": "Shared oven?",
+   "label": "Separate oven for GF pizza",
    "status": "conflict"
   },
   {
@@ -2768,7 +2768,7 @@
   },
   {
    "restaurantId": 3,
-   "label": "Shared noodle baskets?",
+   "label": "Separate noodle baskets",
    "status": "conflict"
   },
   {
@@ -2783,7 +2783,7 @@
   },
   {
    "restaurantId": 4,
-   "label": "Shared fryer?",
+   "label": "Dedicated fryer for chips",
    "status": "conflict"
   },
   {
@@ -2853,7 +2853,7 @@
   },
   {
    "restaurantId": 9,
-   "label": "Shared grill?",
+   "label": "GF buns toasted in a separate pan",
    "status": "conflict"
   },
   {
@@ -2873,7 +2873,7 @@
   },
   {
    "restaurantId": 12,
-   "label": "Shared tandoor?",
+   "label": "Separate tandoor",
    "status": "conflict"
   },
   {
@@ -3697,6 +3697,2586 @@
    "url": "/images/places/menu-1.svg",
    "alt": "Illustration of a menu from Snowline Sweets",
    "addedOn": "2026-10-11"
+  }
+ ],
+ "evidence": [
+  {
+   "restaurantId": 1,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-30"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-09-12"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "strict",
+   "date": "2026-05-29"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-09-05"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Jordan",
+   "reviewerType": "strict",
+   "date": "2026-05-24"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Amara",
+   "reviewerType": "strict",
+   "date": "2026-07-26",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate pizza trays",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-30"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate pizza trays",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "strict",
+   "date": "2026-09-12"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate pizza trays",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-05-16"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate pizza trays",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "celiac",
+   "date": "2026-06-28"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-30"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Nina P.",
+   "reviewerType": "celiac",
+   "date": "2026-09-12"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "celiac",
+   "date": "2026-08-02"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate oven for GF pizza",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-30"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate oven for GF pizza",
+   "kind": "saw_otherwise",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-09-12",
+   "note": "Saw a GF pizza go into the same oven as the regular pizzas, on the same rack."
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate oven for GF pizza",
+   "kind": "saw",
+   "author": "Nadia",
+   "reviewerType": "celiac",
+   "date": "2026-08-13"
+  },
+  {
+   "restaurantId": 1,
+   "practice": "Separate oven for GF pizza",
+   "kind": "saw",
+   "author": "Alex T.",
+   "reviewerType": "celiac",
+   "date": "2026-05-19"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Tasha",
+   "reviewerType": "strict",
+   "date": "2026-09-07"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Marco",
+   "reviewerType": "celiac",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "strict",
+   "date": "2026-07-18"
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Chris B.",
+   "reviewerType": "strict",
+   "date": "2026-08-04",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 2,
+   "practice": "Dedicated toaster",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Rice noodles only",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-06-15"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Rice noodles only",
+   "kind": "saw",
+   "author": "Sofia",
+   "reviewerType": "strict",
+   "date": "2026-07-02"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Rice noodles only",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-04-18"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Rice noodles only",
+   "kind": "saw",
+   "author": "Noah",
+   "reviewerType": "celiac",
+   "date": "2026-05-21"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Rice noodles only",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "celiac",
+   "date": "2026-03-14"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Rice noodles only",
+   "kind": "told",
+   "author": "Ivy M.",
+   "reviewerType": "celiac",
+   "date": "2026-04-07",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Separate noodle baskets",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-06-15"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Separate noodle baskets",
+   "kind": "saw_otherwise",
+   "author": "Luke",
+   "reviewerType": "strict",
+   "date": "2026-07-02",
+   "note": "My rice noodles went into a basket that had just been used for egg noodles."
+  },
+  {
+   "restaurantId": 3,
+   "practice": "Separate noodle baskets",
+   "kind": "saw",
+   "author": "Hannah L.",
+   "reviewerType": "strict",
+   "date": "2026-06-01"
+  },
+  {
+   "restaurantId": 3,
+   "practice": "GF hoisin on request",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-06-15"
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Corn tortillas made in house",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-20"
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Corn tortillas made in house",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "strict",
+   "date": "2026-09-05"
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Corn tortillas made in house",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-08-30"
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Corn tortillas made in house",
+   "kind": "told",
+   "author": "Sam",
+   "reviewerType": "sensitive",
+   "date": "2026-06-21",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Dedicated fryer for chips",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-20"
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Dedicated fryer for chips",
+   "kind": "saw_otherwise",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-09-05",
+   "note": "Watched the chips come out of the same fryer as the battered fish."
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Dedicated fryer for chips",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "strict",
+   "date": "2026-07-24"
+  },
+  {
+   "restaurantId": 4,
+   "practice": "Dedicated fryer for chips",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2026-04-25"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Staff trained on GF orders",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-10"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Staff trained on GF orders",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Staff trained on GF orders",
+   "kind": "saw",
+   "author": "Maya R.",
+   "reviewerType": "strict",
+   "date": "2026-05-28"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Staff trained on GF orders",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "strict",
+   "date": "2026-05-14"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-10"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Kira",
+   "reviewerType": "celiac",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-09-12"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-07-24"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-10"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "strict",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-06-29"
+  },
+  {
+   "restaurantId": 5,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-08-11"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "GF pasta in fresh water",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-25"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "GF pasta in fresh water",
+   "kind": "saw",
+   "author": "Chris B.",
+   "reviewerType": "strict",
+   "date": "2026-09-08"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "GF pasta in fresh water",
+   "kind": "saw",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-07-22"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "GF pasta in fresh water",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "celiac",
+   "date": "2026-04-29"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "GF pasta in fresh water",
+   "kind": "saw",
+   "author": "Kira",
+   "reviewerType": "celiac",
+   "date": "2026-06-18"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate pots",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-25"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate pots",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-09-08"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate pots",
+   "kind": "saw",
+   "author": "Morgan",
+   "reviewerType": "celiac",
+   "date": "2026-05-11"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate pots",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "celiac",
+   "date": "2026-07-19"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate pots",
+   "kind": "saw",
+   "author": "Jordan",
+   "reviewerType": "strict",
+   "date": "2026-04-28"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate colander",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-25"
+  },
+  {
+   "restaurantId": 6,
+   "practice": "Separate colander",
+   "kind": "told",
+   "author": "Priya K.",
+   "reviewerType": "celiac",
+   "date": "2026-07-13",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 7,
+   "practice": "GF tamari on request",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-04-10"
+  },
+  {
+   "restaurantId": 7,
+   "practice": "Clean wok between orders",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-04-10"
+  },
+  {
+   "restaurantId": 7,
+   "practice": "Clean wok between orders",
+   "kind": "told",
+   "author": "Hannah L.",
+   "reviewerType": "sensitive",
+   "date": "2026-03-19",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated GF baking batch",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated GF baking batch",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-09-25"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated GF baking batch",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-06-18"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated toaster",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated toaster",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "strict",
+   "date": "2026-09-25"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated toaster",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "strict",
+   "date": "2026-05-29"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Dedicated toaster",
+   "kind": "saw",
+   "author": "Elena",
+   "reviewerType": "celiac",
+   "date": "2026-09-11"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "celiac",
+   "date": "2026-09-25"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Chris B.",
+   "reviewerType": "strict",
+   "date": "2026-06-19"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2026-07-05"
+  },
+  {
+   "restaurantId": 8,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Maya R.",
+   "reviewerType": "celiac",
+   "date": "2026-08-28",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 9,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "celiac",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-06-13"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Marco",
+   "reviewerType": "celiac",
+   "date": "2026-07-01"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-07-20"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns stored separately",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns stored separately",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "celiac",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns stored separately",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-05-20"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns stored separately",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-07-03"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns toasted in a separate pan",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns toasted in a separate pan",
+   "kind": "saw_otherwise",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-09-22",
+   "note": "My GF bun was toasted on the shared grill next to regular buns."
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns toasted in a separate pan",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-08-22"
+  },
+  {
+   "restaurantId": 9,
+   "practice": "GF buns toasted in a separate pan",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "celiac",
+   "date": "2026-06-15"
+  },
+  {
+   "restaurantId": 11,
+   "practice": "Sauces made without wheat",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-01"
+  },
+  {
+   "restaurantId": 11,
+   "practice": "Sauces made without wheat",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-08-14"
+  },
+  {
+   "restaurantId": 11,
+   "practice": "Sauces made without wheat",
+   "kind": "saw",
+   "author": "Elena",
+   "reviewerType": "celiac",
+   "date": "2026-07-14"
+  },
+  {
+   "restaurantId": 11,
+   "practice": "Sauces made without wheat",
+   "kind": "told",
+   "author": "Priya K.",
+   "reviewerType": "strict",
+   "date": "2026-07-05",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 11,
+   "practice": "Separate cutting boards",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-01"
+  },
+  {
+   "restaurantId": 11,
+   "practice": "Separate cutting boards",
+   "kind": "told",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-07-02",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 12,
+   "practice": "No wheat thickeners",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-18"
+  },
+  {
+   "restaurantId": 12,
+   "practice": "No wheat thickeners",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-09-02"
+  },
+  {
+   "restaurantId": 12,
+   "practice": "No wheat thickeners",
+   "kind": "saw",
+   "author": "Tasha",
+   "reviewerType": "strict",
+   "date": "2026-04-20"
+  },
+  {
+   "restaurantId": 12,
+   "practice": "No wheat thickeners",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "celiac",
+   "date": "2026-07-02"
+  },
+  {
+   "restaurantId": 12,
+   "practice": "No wheat thickeners",
+   "kind": "told",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-08-14",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 12,
+   "practice": "Separate tandoor",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-08-18"
+  },
+  {
+   "restaurantId": 12,
+   "practice": "Separate tandoor",
+   "kind": "saw_otherwise",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-09-02",
+   "note": "The naan and the tandoori chicken were cooked in the same tandoor."
+  },
+  {
+   "restaurantId": 12,
+   "practice": "Separate tandoor",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "strict",
+   "date": "2026-07-23"
+  },
+  {
+   "restaurantId": 13,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 13,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-07-28",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 13,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 13,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-07-05",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-10-15"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "celiac",
+   "date": "2026-08-14"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-08-17"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-08-02",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Tasha",
+   "reviewerType": "strict",
+   "date": "2026-10-15"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-08-06"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Hannah L.",
+   "reviewerType": "strict",
+   "date": "2026-10-04"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-06-20"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Omar",
+   "reviewerType": "celiac",
+   "date": "2026-09-13",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-15"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-10-15"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Luke",
+   "reviewerType": "strict",
+   "date": "2026-06-24"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-09-30"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "celiac",
+   "date": "2026-07-13"
+  },
+  {
+   "restaurantId": 14,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-09-07",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-16"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-09-16"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Peter H.",
+   "reviewerType": "strict",
+   "date": "2026-08-18"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-16"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Maya R.",
+   "reviewerType": "celiac",
+   "date": "2026-09-16"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-06-12"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Jordan",
+   "reviewerType": "strict",
+   "date": "2026-08-24"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "celiac",
+   "date": "2026-06-13"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-16"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Gloves changed",
+   "kind": "saw_otherwise",
+   "author": "Morgan",
+   "reviewerType": "celiac",
+   "date": "2026-09-16",
+   "note": "The cook didn't change gloves after handling flour tortillas."
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "strict",
+   "date": "2026-07-18"
+  },
+  {
+   "restaurantId": 15,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "celiac",
+   "date": "2026-05-09"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-17"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Maya R.",
+   "reviewerType": "strict",
+   "date": "2026-10-17"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Hannah L.",
+   "reviewerType": "strict",
+   "date": "2026-06-06"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Noah",
+   "reviewerType": "celiac",
+   "date": "2026-08-23"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-17"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-10-17"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "celiac",
+   "date": "2026-06-10"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Noah",
+   "reviewerType": "celiac",
+   "date": "2026-09-06"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Marco",
+   "reviewerType": "strict",
+   "date": "2026-06-11"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-08-26",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-17"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Marco",
+   "reviewerType": "celiac",
+   "date": "2026-10-17"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Luke",
+   "reviewerType": "celiac",
+   "date": "2026-07-28"
+  },
+  {
+   "restaurantId": 16,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-09-27",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Alex T.",
+   "reviewerType": "celiac",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-08-17"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Chris B.",
+   "reviewerType": "strict",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Lin",
+   "reviewerType": "celiac",
+   "date": "2026-08-22"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "celiac",
+   "date": "2026-05-24"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Hannah L.",
+   "reviewerType": "strict",
+   "date": "2026-06-30"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Elena",
+   "reviewerType": "celiac",
+   "date": "2026-07-08",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "strict",
+   "date": "2026-09-18"
+  },
+  {
+   "restaurantId": 17,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "strict",
+   "date": "2026-07-21"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-10-19"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "celiac",
+   "date": "2026-10-19"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "celiac",
+   "date": "2026-08-12"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-10-19"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-10-19"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Tasha",
+   "reviewerType": "strict",
+   "date": "2026-10-03"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-10-19"
+  },
+  {
+   "restaurantId": 18,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Morgan",
+   "reviewerType": "celiac",
+   "date": "2026-08-21",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-07-31"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-07-10"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Sofia",
+   "reviewerType": "strict",
+   "date": "2026-08-16",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "strict",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-06-03"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-05-07"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Kira",
+   "reviewerType": "celiac",
+   "date": "2026-09-04"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Elena",
+   "reviewerType": "strict",
+   "date": "2026-09-20"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Chris B.",
+   "reviewerType": "strict",
+   "date": "2026-06-09"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-07-27"
+  },
+  {
+   "restaurantId": 19,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Grace",
+   "reviewerType": "celiac",
+   "date": "2026-07-14",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-21"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "celiac",
+   "date": "2026-10-21"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-10-14"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Elena",
+   "reviewerType": "strict",
+   "date": "2026-08-05"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-07-18"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Elena",
+   "reviewerType": "strict",
+   "date": "2026-08-01",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-21"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Chris B.",
+   "reviewerType": "strict",
+   "date": "2026-10-21"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "celiac",
+   "date": "2026-06-23"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Sam",
+   "reviewerType": "celiac",
+   "date": "2026-06-29"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-09-13"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Devon",
+   "reviewerType": "sensitive",
+   "date": "2026-08-25",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-21"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "strict",
+   "date": "2026-10-21"
+  },
+  {
+   "restaurantId": 20,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Peter H.",
+   "reviewerType": "strict",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Jordan",
+   "reviewerType": "strict",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-05-05"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-07-11"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Grace",
+   "reviewerType": "strict",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Kira",
+   "reviewerType": "celiac",
+   "date": "2026-09-08"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "celiac",
+   "date": "2026-08-07"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Wes",
+   "reviewerType": "celiac",
+   "date": "2026-07-30",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-22"
+  },
+  {
+   "restaurantId": 21,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Kira",
+   "reviewerType": "sensitive",
+   "date": "2026-06-14",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-23"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Theo B.",
+   "reviewerType": "strict",
+   "date": "2026-10-23"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Tasha",
+   "reviewerType": "strict",
+   "date": "2026-10-02"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-10-08"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Devon",
+   "reviewerType": "celiac",
+   "date": "2026-09-14"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-23"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "celiac",
+   "date": "2026-10-23"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Maya R.",
+   "reviewerType": "celiac",
+   "date": "2026-09-06"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-08-13",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-23"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Separate cookware",
+   "kind": "saw_otherwise",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-10-23",
+   "note": "The same wok was used right after a wheat-noodle order, without washing it."
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "celiac",
+   "date": "2026-08-24"
+  },
+  {
+   "restaurantId": 22,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Quinn",
+   "reviewerType": "celiac",
+   "date": "2026-07-20"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-24"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "celiac",
+   "date": "2026-09-24"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-07-03"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-24"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Maya R.",
+   "reviewerType": "celiac",
+   "date": "2026-09-24"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "strict",
+   "date": "2026-07-19"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-07-30"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "celiac",
+   "date": "2026-07-10"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-24"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Rosa",
+   "reviewerType": "strict",
+   "date": "2026-09-24"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-09-06"
+  },
+  {
+   "restaurantId": 23,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Lin",
+   "reviewerType": "celiac",
+   "date": "2026-06-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "strict",
+   "date": "2026-10-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "strict",
+   "date": "2026-08-31"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Nina P.",
+   "reviewerType": "celiac",
+   "date": "2026-08-29"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "strict",
+   "date": "2026-10-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Luke",
+   "reviewerType": "strict",
+   "date": "2026-09-04"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "celiac",
+   "date": "2026-06-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2026-09-22",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-25"
+  },
+  {
+   "restaurantId": 24,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Jordan",
+   "reviewerType": "strict",
+   "date": "2026-09-21",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Jordan",
+   "reviewerType": "strict",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-07-16"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "celiac",
+   "date": "2026-07-31"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Elena",
+   "reviewerType": "strict",
+   "date": "2026-06-05"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "strict",
+   "date": "2026-06-01"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Aisha",
+   "reviewerType": "celiac",
+   "date": "2026-06-05"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-07-06"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Morgan",
+   "reviewerType": "celiac",
+   "date": "2026-09-26"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "celiac",
+   "date": "2026-08-27"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Sofia",
+   "reviewerType": "strict",
+   "date": "2026-07-08"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Lin",
+   "reviewerType": "celiac",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 25,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Nina P.",
+   "reviewerType": "celiac",
+   "date": "2026-09-12",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 26,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-03-02"
+  },
+  {
+   "restaurantId": 26,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2025-11-25",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 26,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-03-02"
+  },
+  {
+   "restaurantId": 26,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Jordan T.",
+   "reviewerType": "sensitive",
+   "date": "2026-01-02",
+   "note": "Staff said so, but I couldn't see the kitchen."
+  },
+  {
+   "restaurantId": 26,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-03-02"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Gloves changed",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "celiac",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "strict",
+   "date": "2026-05-09"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "strict",
+   "date": "2026-05-26"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Gloves changed",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-07-14"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Nadia",
+   "reviewerType": "celiac",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "celiac",
+   "date": "2026-08-09"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-01"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Separate cookware",
+   "kind": "saw_otherwise",
+   "author": "Devon",
+   "reviewerType": "strict",
+   "date": "2026-09-01",
+   "note": "My tacos were warmed on the shared grill, not a separate pan."
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Ivy M.",
+   "reviewerType": "strict",
+   "date": "2026-07-20"
+  },
+  {
+   "restaurantId": 27,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Caleb",
+   "reviewerType": "strict",
+   "date": "2026-04-13"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Hannah L.",
+   "reviewerType": "strict",
+   "date": "2026-10-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Morgan",
+   "reviewerType": "celiac",
+   "date": "2026-09-23"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Tasha",
+   "reviewerType": "strict",
+   "date": "2026-08-31"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Dedicated fryer",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-06-17"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Dedicated fryer",
+   "kind": "told",
+   "author": "Lin",
+   "reviewerType": "celiac",
+   "date": "2026-09-05",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Hannah L.",
+   "reviewerType": "strict",
+   "date": "2026-10-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Jordan T.",
+   "reviewerType": "celiac",
+   "date": "2026-07-20"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Rosa",
+   "reviewerType": "strict",
+   "date": "2026-05-23"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Marco",
+   "reviewerType": "celiac",
+   "date": "2026-10-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Sofia",
+   "reviewerType": "strict",
+   "date": "2026-06-02"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2026-07-21"
+  },
+  {
+   "restaurantId": 28,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Noah",
+   "reviewerType": "celiac",
+   "date": "2026-07-20"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-03"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-09-03"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Elena",
+   "reviewerType": "celiac",
+   "date": "2026-05-17"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Amara",
+   "reviewerType": "strict",
+   "date": "2026-07-04"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate cookware",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "celiac",
+   "date": "2026-07-31"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate cookware",
+   "kind": "told",
+   "author": "Hannah L.",
+   "reviewerType": "sensitive",
+   "date": "2026-06-13",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-03"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Beth W.",
+   "reviewerType": "strict",
+   "date": "2026-09-03"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Yuki",
+   "reviewerType": "celiac",
+   "date": "2026-07-27"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate prep area",
+   "kind": "saw",
+   "author": "Ben S.",
+   "reviewerType": "celiac",
+   "date": "2026-08-19"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Separate prep area",
+   "kind": "told",
+   "author": "Marco",
+   "reviewerType": "strict",
+   "date": "2026-07-01",
+   "note": "Staff told me when I asked."
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Clean utensils",
+   "kind": "told",
+   "author": "Restaurant",
+   "reviewerType": "restaurant",
+   "date": "2026-09-03"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Omar",
+   "reviewerType": "strict",
+   "date": "2026-09-03"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Priya K.",
+   "reviewerType": "celiac",
+   "date": "2026-07-26"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Wes",
+   "reviewerType": "celiac",
+   "date": "2026-08-25"
+  },
+  {
+   "restaurantId": 29,
+   "practice": "Clean utensils",
+   "kind": "saw",
+   "author": "Luke",
+   "reviewerType": "celiac",
+   "date": "2026-05-02"
   }
  ]
 }

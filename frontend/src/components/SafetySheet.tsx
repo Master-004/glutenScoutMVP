@@ -1,4 +1,4 @@
-import { precautionsFor, safetyFor, safetyStatus, shortDate, type Restaurant, type SafetyLevel } from "../lib/data";
+import { age, evidenceFor, evidenceSummary, reviewerLabel, safetyFor, safetyStatus, shortDate, sortedPrecautions, type EvidenceItem, type EvidenceKind, type Precaution, type Restaurant, type SafetyLevel } from "../lib/data";
 import { trackEvent } from "../lib/clarity";
 import { EvidenceIcon, Icons, Sheet } from "./ui";
 
@@ -26,92 +26,125 @@ export function SafetyButton({ restaurantId, onClick }: { restaurantId: number; 
   );
 }
 
-const LEVEL_WORDS = { confirmed: "Confirmed", conflict: "Reports disagree", unverified: "Unverified" };
+const LEVEL_WORDS = { confirmed: "Confirmed", conflict: "Reports disagree", unverified: "Not confirmed yet" };
 
-// Answers in order: what's the situation, what should I ask, what's confirmed?
-// The explanations are folded so they're there for anyone who wants them.
+// "Saw something different" comes first: people would rather hear about a risk
+// than have someone guess.
+const GROUPS: { kind: EvidenceKind; title: string }[] = [
+  { kind: "saw_otherwise", title: "Saw something different" },
+  { kind: "saw", title: "Saw it happen" },
+  { kind: "told", title: "Staff or the restaurant said so" },
+];
+
+function EvidenceEntry({ item }: { item: EvidenceItem }) {
+  const tag = item.reviewerType === "restaurant" ? "" : reviewerLabel(item.reviewerType);
+  return (
+    <li className="evidence-entry" data-clarity-mask="true">
+      <p className="evidence-who">
+        <strong>{item.author === "Restaurant" ? "The restaurant" : item.author}</strong>
+        {tag && <span className="reviewer-tag">{tag}</span>}
+      </p>
+      <p className="evidence-when"><time dateTime={item.date}>{shortDate(item.date, true)}</time> · {age(item.date)}</p>
+      {item.note && <p className="evidence-note">{item.note}</p>}
+    </li>
+  );
+}
+
+// One practice: a single summary line, and every piece of evidence one tap away.
+function PracticeRow({ restaurantId, practice }: { restaurantId: number; practice: Precaution }) {
+  const items = evidenceFor(restaurantId, practice.label);
+  return (
+    <li>
+      <details className={`practice-item practice-${practice.status}`} onToggle={(e) => { if (e.currentTarget.open) trackEvent("practice_opened"); }}>
+        <summary>
+          <span className="practice-title">
+            <EvidenceIcon level={practice.status} />
+            <span><span className="visually-hidden">{LEVEL_WORDS[practice.status]}: </span>{practice.label}</span>
+          </span>
+          <span className="practice-summary">
+            {practice.status !== "confirmed" && <strong>{LEVEL_WORDS[practice.status]} · </strong>}
+            {evidenceSummary(items)}
+          </span>
+        </summary>
+        {GROUPS.map((g) => {
+          const group = items.filter((i) => i.kind === g.kind);
+          if (!group.length) return null;
+          return (
+            <section key={g.kind} className="evidence-group">
+              <h4 className="practice-heading">{g.title} ({group.length})</h4>
+              <ul>{group.map((i, n) => <EvidenceEntry key={n} item={i} />)}</ul>
+            </section>
+          );
+        })}
+      </details>
+    </li>
+  );
+}
+
+// Answers in order: what's the situation, how is each practice known, and what
+// to ask. Details are folded, so the first view stays short.
 export function SafetySheet({ restaurant, open, onClose }: { restaurant: Restaurant; open: boolean; onClose(): void }) {
   const profile = safetyFor(restaurant.id);
-  const list = precautionsFor(restaurant.id);
+  const list = sortedPrecautions(restaurant.id);
   const status = safetyStatus(restaurant.id);
   const askAbout = list.filter((p) => p.status !== "confirmed");
-  const confirmed = list.filter((p) => p.status === "confirmed");
   const digits = restaurant.phone.replace(/\D/g, "");
-  const callInFooter = status.level !== "confirmed" && digits !== "";
 
   return (
     <Sheet
       open={open} onClose={onClose} title="Kitchen safety"
-      footer={
-        <div className="sheet-actions">
-          {callInFooter && <a className="button-secondary" href={`tel:+1${digits}`} onClick={() => trackEvent("call_tapped")}>Call restaurant</a>}
-          <button type="button" className="button" onClick={onClose}>OK</button>
-        </div>
-      }
+      // Only OK down here: Call used to sit beside it and got tapped by accident.
+      footer={<button type="button" className="button button-full" onClick={onClose}>OK</button>}
     >
       <div className={`status-banner status-${status.level}`}>
         <p className="status-banner-title"><StatusIcon level={status.level} />{status.label}</p>
         <p className="status-banner-text">{status.summary}</p>
       </div>
 
-      {askAbout.length > 0 && (
+      {list.length > 0 && (
         <section className="practice-group">
-          <h3 className="practice-heading">Ask about</h3>
-          <ul>
-            {askAbout.map((p) => (
-              <li key={p.label} className={`practice practice-${p.status}`}>
-                <EvidenceIcon level={p.status} />
-                <span className="visually-hidden">{LEVEL_WORDS[p.status]}: </span>{p.label}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {confirmed.length > 0 && (
-        <section className="practice-group">
-          <h3 className="practice-heading">Confirmed</h3>
-          <ul>
-            {confirmed.map((p) => (
-              <li key={p.label} className="practice practice-confirmed">
-                <EvidenceIcon level="confirmed" />{p.label}
-              </li>
-            ))}
+          <h3 className="practice-heading">Kitchen practices · tap one to see who reported it</h3>
+          <ul className="practice-list">
+            {list.map((p) => <PracticeRow key={p.label} restaurantId={restaurant.id} practice={p} />)}
           </ul>
         </section>
       )}
 
       {profile && (
         <p className="sheet-fineprint">
-          Verified {shortDate(profile.verifiedOn, true)} · Evidence, not a guarantee<br />
+          Last verified {shortDate(profile.verifiedOn, true)} ({age(profile.verifiedOn)}) · Evidence, not a guarantee<br />
           {profile.answersUpdatedOn ? `Restaurant answered ${shortDate(profile.answersUpdatedOn, true)}` : "Restaurant hasn't answered yet"}
         </p>
       )}
 
-      <details className="sheet-details">
-        <summary>How this works</summary>
-        <p>Based on how the kitchen handles prep, from the restaurant's answers and gluten-free diners' reports.</p>
-        <dl className="levels">
-          <dt>{Icons.check} Confirmed</dt>
-          <dd>The restaurant and recent gluten-free diners agree.</dd>
-          <dt>{Icons.conflict} Reports disagree</dt>
-          <dd>Reports conflict, or nobody has backed up the claim yet.</dd>
-          <dt>{Icons.clock} Unverified</dt>
-          <dd>Only the restaurant has said so, or the information is out of date.</dd>
-        </dl>
-        <p>Stars rate the food, not gluten safety.</p>
-      </details>
+      <section className="call-ahead">
+        <h3 className="practice-heading">Call ahead</h3>
+        {digits
+          ? <a className="button-secondary button-full" href={`tel:+1${digits}`} onClick={() => trackEvent("call_tapped")}>Call {restaurant.phone}</a>
+          : <p className="meta">We don't have a phone number for this restaurant yet.</p>}
+        <details className="sheet-details">
+          <summary>Questions to ask</summary>
+          <ol className="script">
+            <li>Which dishes can you make gluten-free today?</li>
+            <li>Do cooks change gloves and use clean utensils for gluten-free orders?</li>
+            <li>Is there a separate prep area? Are fryers, ovens or grills shared?</li>
+            {askAbout.length > 0 && <li>Can you tell me about: {askAbout.map((p) => p.label.toLowerCase()).join(", ")}?</li>}
+          </ol>
+        </details>
+      </section>
 
       <details className="sheet-details">
-        <summary>Questions to ask when you call</summary>
-        <ol className="script">
-          <li>Which dishes can you make gluten-free today?</li>
-          <li>Do cooks change gloves and use clean utensils for gluten-free orders?</li>
-          <li>Is there a separate prep area? Are fryers, ovens or grills shared?</li>
-          {askAbout.length > 0 && <li>Can you tell me about: {askAbout.map((p) => p.label.toLowerCase()).join(", ")}</li>}
-        </ol>
-        {!callInFooter && digits && <a className="button-secondary" href={`tel:+1${digits}`}>Call {restaurant.phone}</a>}
-        {!digits && <p className="meta">We don't have a phone number for this restaurant yet.</p>}
+        <summary>How this works</summary>
+        <p>Each practice shows how it's known. A diner who saw it happen counts for more than staff saying so, and anyone who saw something different is listed first.</p>
+        <dl className="levels">
+          <dt>{Icons.check} Confirmed</dt>
+          <dd>Recent gluten-free diners saw it, and nobody saw something different.</dd>
+          <dt>{Icons.conflict} Reports disagree</dt>
+          <dd>At least one diner saw something different from what others reported.</dd>
+          <dt>{Icons.clock} Not confirmed yet</dt>
+          <dd>Only staff or the restaurant have said so. No diner has seen it yet.</dd>
+        </dl>
+        <p>Stars rate the food, not gluten safety.</p>
       </details>
     </Sheet>
   );
