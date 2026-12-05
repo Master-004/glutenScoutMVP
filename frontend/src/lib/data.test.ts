@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, TILES, validateReview, type Review } from "./data";
+import { cities, getTile, meals, mealsFor, nextSearchParams, photosFor, restaurants, safetyStatus, sampleReviews, search, summarize, thumb, TILES, validateReview, type Review } from "./data";
 
 const PROVO = 1;
 const names = (r: ReturnType<typeof search>) => r.map((x) => x.restaurant.name);
@@ -62,6 +62,12 @@ describe("sample data", () => {
   });
   it("gives every restaurant a restaurant, prep and menu photo", () => {
     for (const r of restaurants) expect(photosFor(r.id).map((p) => p.kind).sort()).toEqual(["menu", "prep", "restaurant"]);
+  });
+  it("has a photo file, and a thumbnail for every .jpg, behind each image in the data", () => {
+    const urls = [...meals.map((m) => m.photo), ...restaurants.flatMap((r) => photosFor(r.id).map((p) => p.url))];
+    const files = new Set(Object.keys(import.meta.glob("/public/images/**/*.{jpg,svg}")).map((f) => f.replace("/public", "")));
+    const missing = urls.flatMap((u) => (u.endsWith(".jpg") ? [u, thumb(u)] : [u])).filter((u) => !files.has(u));
+    expect(missing).toEqual([]);
   });
   it("keeps every safety state for testers to run into", () => {
     const levels = new Set(restaurants.map((r) => safetyStatus(r.id).level));

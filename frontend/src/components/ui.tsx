@@ -1,7 +1,7 @@
 // Small shared pieces, ported from the Go templates' design-system components.
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { reviewerLabel, shortDate, summarize, type Evidence, type Meal, type Restaurant, type RatingSummary, type Review } from "../lib/data";
+import { reviewerLabel, shortDate, summarize, thumb, type Evidence, type Meal, type Restaurant, type RatingSummary, type Review } from "../lib/data";
 import { useStore } from "../lib/store";
 
 const svg = (children: ReactNode, size = 20) => (
@@ -109,7 +109,7 @@ export function Sheet({ open, onClose, title, children, footer }: {
 export function MealRow({ meal, foodReviews }: { meal: Meal; foodReviews: Review[] }) {
   return (
     <Link className="meal-row" to={`/meals/${meal.id}`}>
-      <Img className="meal-thumb" src={meal.photo} alt={meal.name} />
+      <Img className="meal-thumb" src={thumb(meal.photo)} alt={meal.name} />
       <span className="meal-row-body">
         <span className="meal-row-name">{meal.name}</span>
         <Rating summary={summarize(foodReviews)} />
